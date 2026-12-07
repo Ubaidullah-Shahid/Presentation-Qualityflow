@@ -1194,6 +1194,11 @@
       </div>
 
       <div class="top-actions">
+        <a class="icon-btn" href="QualityFlow-Presentation.pptx" download="QualityFlow-Presentation.pptx" title="Download PowerPoint (.pptx)" aria-label="Download PowerPoint (.pptx)" style="text-decoration:none">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+        </a>
         <button type="button" class="icon-btn" id="themeBtn" title="Toggle Light / Dark Theme" aria-label="Toggle theme"></button>
         <button type="button" class="icon-btn" id="overviewBtn" title="Full Tree Overview (Esc)" aria-label="Back to full tree" disabled>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -1215,7 +1220,7 @@
 
     <div id="outroBox" class="outro" style="display:none;">
       <b>DFS Tour Complete</b>
-      <span id="outroDesc">All 29 nodes visited · SE-35 → SE-37 → SE-19 → SE-10</span>
+      <span id="outroDesc">All 22 nodes visited · 2024-SE-35 → 2024-SE-37 → 2024-SE-19 → 2024-SE-10</span>
       <div class="outro-actions">
         <button type="button" class="pill-btn primary" id="replayBtn">Replay DFS Tour</button>
         <button type="button" class="pill-btn" id="switchOutroBtn">Switch to By Level</button>
@@ -1247,7 +1252,7 @@
   };
 
   // =========================================================================
-  // 2. TREE DATA (ROOT + 4 PRESENTER BRANCHES IN STRICT DFS HIERARCHY)
+  // 2. TREE DATA (ROOT + 4 PRESENTER BRANCHES + CLOSING IN STRICT DFS HIERARCHY)
   // =========================================================================
   const ROOT_ID = "qf-root";
 
@@ -1257,264 +1262,177 @@
       rank: 1,
       wing: "root",
       icon: "crown",
-      tier: "ROOT · MAIN PRODUCT",
-      shortTitle: "QualityFlow",
-      title: "QualityFlow",
-      subtitle: "Software Quality Engineering & Automated CI/CD Platform",
-      presenter: { name: "Software Engineering Group", roll: "SE-35 · SE-37 · SE-19 · SE-10", initials: "QF" },
-      description: "QualityFlow unites Software Quality Engineering, local Husky.js Git hooks, remote GitHub Actions CI/CD pipelines, and a visual Quality Dashboard around a real Task Manager application.",
+      tier: "OPENING",
+      shortTitle: "GitHub Actions",
+      title: "GitHub Actions with Husky",
+      presenter: { name: "Software Engineering Group", roll: "2024-SE-35 · 2024-SE-37 · 2024-SE-19 · 2024-SE-10", initials: "QF" },
+      description: "Automated Testing, Git Hooks & CI/CD",
       points: [
-        "Replaces manual, error-prone verification with automated local hooks and cloud CI/CD checks.",
-        "Four specialized pillars: Product & SQE (SE-35), GitHub Actions & CI/CD (SE-37), Husky.js & Quality Gates (SE-19), and Architecture, Industry & Future (SE-10).",
-        "Multi-app npm workspace repository combining apps/dashboard, apps/api, and apps/demo-app."
+        "GitHub Actions & Husky",
+        "Automated Testing and CI/CD",
+        "A practical approach to software quality"
       ],
-      takeaway: "Follow the Depth-First Search (DFS) tree: each presenter completes their full branch before moving to the next.",
+      takeawayLabel: "QUALITYFLOW",
+      takeaway: "Building reliable software through automation.",
       visual: "hero-tree",
       parentId: null,
-      children: ["p-lead", "a-lead", "h-lead", "f-lead"]
+      children: ["p-lead", "a-lead", "h-lead", "f-lead", "closing"]
     },
 
-    // ================= BRANCH 1: USMAN SHAHID (SE-35) — PRODUCT & SQE =================
+    // ================= BRANCH 1: USMAN SHAHID (2024-SE-35) — INTRODUCTION =================
     "p-lead": {
       id: "p-lead",
       rank: 2,
       wing: "product",
       icon: "box",
-      tier: "BRANCH 01 · PRODUCT & SQE",
-      shortTitle: "Product & SQE",
-      subCell: "Usman Shahid · SE-35",
-      title: "Product & Software Quality Engineering",
-      presenter: { name: "Usman Shahid", roll: "SE-35", initials: "US" },
-      description: "Starting from Software Quality Engineering fundamentals: why quality matters and how QualityFlow turns manual verification into an automated product experience.",
+      tier: "MEMBER 1 · 2024-SE-35",
+      shortTitle: "Introduction",
+      subCell: "Usman Shahid · 2024-SE-35",
+      title: "Introduction to GitHub Actions",
+      presenter: { name: "Usman Shahid", roll: "2024-SE-35", initials: "US" },
+      description: "Automating development workflows",
       points: [
-        "Software Quality Engineering builds reliability, maintainability, and security directly into the development lifecycle.",
-        "Manual testing and scattered terminal logs slow teams down and let defects slip into shared branches.",
-        "QualityFlow brings a Dashboard, Backend API, and Task Manager demo target together into one control room."
+        "GitHub Actions is a workflow automation and CI/CD service.",
+        "It uses YAML workflow files stored in the repository.",
+        "Workflows can start on events such as push and pull requests.",
+        "Jobs run on hosted or self-hosted runners.",
+        "Jobs contain steps that run commands or reusable actions.",
+        "It automates build, test and verification tasks."
       ],
-      takeaway: "Quality is not just about writing code — it is about engineering repeatable confidence into every release.",
-      visual: "sqe-pillars",
+      takeaway: "Automate repetitive development tasks directly in GitHub.",
+      visual: "gh-workflow-cards",
       parentId: "qf-root",
-      children: ["p-problem", "p-product", "p-monitoring", "p-builder", "p-engine", "p-taskmanager"]
+      children: ["p-husky", "p-cicd", "p-compare", "p-why"]
     },
-    "p-problem": {
-      id: "p-problem",
-      rank: 3,
-      wing: "product",
-      icon: "spark",
-      tier: "SE-35 · SLIDE 1.1",
-      shortTitle: "Manual vs Automated",
-      title: "Automating Manual CI/CD via Dashboard & Task Manager",
-      presenter: { name: "Usman Shahid", roll: "SE-35", initials: "US" },
-      description: "How we evolved from manual checks and fragmented reports to an automated quality workflow driven by the Dashboard and Task Manager.",
-      points: [
-        "Before: Developers ran tests manually, checked terminal output piecemeal, and lacked unified visibility into failures.",
-        "After: Code changes trigger automated lint, unit, integration, component, and security checks automatically.",
-        "The Dashboard (127.0.0.1:5173) centralizes status while the Task Manager (127.0.0.1:5174) proves real app behavior."
-      ],
-      takeaway: "Replacing manual checklists with automated pipelines eliminates forgotten steps and speeds up diagnosis.",
-      visual: "manual-vs-auto",
-      parentId: "p-lead",
-      children: []
-    },
-    "p-product": {
-      id: "p-product",
-      rank: 3,
-      wing: "product",
-      icon: "layers",
-      tier: "SE-35 · SLIDE 1.2",
-      shortTitle: "How QualityFlow Works",
-      title: "Inside QualityFlow: Three Connected Surfaces",
-      presenter: { name: "Usman Shahid", roll: "SE-35", initials: "US" },
-      description: "QualityFlow is a classroom Software Quality Engineering product with three cooperating applications — complementing rather than replacing GitHub Actions.",
-      points: [
-        "Dashboard (127.0.0.1:5173): Visualizes workflow runs, quality signals, pipeline dependency graphs, and gate outcomes.",
-        "Express API (127.0.0.1:5000): Serves task operations, validates inputs, evaluates quality policies, and integrates with GitHub.",
-        "Task Manager Demo App (127.0.0.1:5174): Realistic CRUD application acting as the live target for unit, API, and UI tests."
-      ],
-      takeaway: "GitHub Actions is the execution engine room; QualityFlow is the quality-focused control panel around it.",
-      visual: "three-surfaces",
-      parentId: "p-lead",
-      children: []
-    },
-    "p-monitoring": {
-      id: "p-monitoring",
-      rank: 3,
-      wing: "product",
-      icon: "check",
-      tier: "SE-35 · SLIDE 1.3",
-      shortTitle: "Quality vs Workflow",
-      title: "Quality Monitoring vs Workflow Monitoring",
-      presenter: { name: "Usman Shahid", roll: "SE-35", initials: "US" },
-      description: "Understanding why a green CI workflow status alone is not enough without inspecting underlying software quality evidence.",
-      points: [
-        "Workflow Monitoring asks: Did automation start, which jobs ran, what artifacts were uploaded, and did execution finish?",
-        "Quality Monitoring asks: Did all tests pass, does coverage hit 80%+, is lint clean, and are dependencies free of high/critical CVEs?",
-        "QualityFlow surfaces both perspectives side by side so teams see both pipeline health and code health."
-      ],
-      takeaway: "Workflow status tells you automation ran; quality evidence tells you the software is ready.",
-      visual: "dual-lens",
-      parentId: "p-lead",
-      children: []
-    },
-    "p-builder": {
-      id: "p-builder",
-      rank: 3,
-      wing: "product",
-      icon: "git",
-      tier: "SE-35 · SLIDE 1.4",
-      shortTitle: "Visual Pipeline Builder",
-      title: "Visual Pipeline Builder & Cycle Detection",
-      presenter: { name: "Usman Shahid", roll: "SE-35", initials: "US" },
-      description: "Designing CI job dependencies visually before exporting workflow configuration — preventing invalid execution loops.",
-      points: [
-        "Models parallel checks (lint, unit, integration, component, security) feeding into a dependent quality-gate and build job.",
-        "Cycle Detection: Automatically rejects impossible circular dependencies (e.g., quality-gate waiting on build while build waits on gate).",
-        "Current Scope: Dependency editor, cycle checking, and live YAML preview are implemented (React Flow drag-and-connect is planned)."
-      ],
-      takeaway: "Visualizing job relationships and validating DAGs prevents broken pipeline configurations early.",
-      visual: "dag-builder",
-      parentId: "p-lead",
-      children: []
-    },
-    "p-engine": {
-      id: "p-engine",
+    "p-husky": {
+      id: "p-husky",
       rank: 3,
       wing: "product",
       icon: "shield",
-      tier: "SE-35 · SLIDE 1.5",
-      shortTitle: "YAML & Quality Engine",
-      title: "YAML Preview & Fail-Closed Quality Engine",
-      presenter: { name: "Usman Shahid", roll: "SE-35", initials: "US" },
-      description: "Translating pipeline intent into GitHub Actions YAML and enforcing strict policy thresholds on collected reports.",
+      tier: "MEMBER 1 · 2024-SE-35",
+      shortTitle: "Introduction to Husky",
+      title: "Introduction to Husky",
+      presenter: { name: "Usman Shahid", roll: "2024-SE-35", initials: "US" },
+      description: "Git hooks for local development",
       points: [
-        "YAML Generation: Converts configured jobs and needs: dependencies into structured workflow configuration.",
-        "Quality Engine Policy Defaults: Minimum 80% coverage, 0 failed tests, 0 lint errors, and 0 high/critical vulnerabilities.",
-        "Fail-Closed Design: Missing, corrupted, or unreadable report files are strictly treated as failure — never silent passes."
+        "Husky simplifies the configuration of Git hooks.",
+        "Git hooks are scripts triggered by Git operations.",
+        "Hooks can run checks before commits and pushes.",
+        "They provide quick feedback on the developer's machine.",
+        "Husky complements GitHub Actions; it does not replace CI."
       ],
-      takeaway: "Fail-closed evaluation guarantees that missing test evidence blocks promotion just like a failing test.",
-      visual: "quality-engine",
+      takeaway: "Catch potential problems locally before sharing code.",
+      visual: "husky-local-hooks",
       parentId: "p-lead",
       children: []
     },
-    "p-taskmanager": {
-      id: "p-taskmanager",
+    "p-cicd": {
+      id: "p-cicd",
       rank: 3,
       wing: "product",
-      icon: "box",
-      tier: "SE-35 · SLIDE 1.6",
-      shortTitle: "Task Manager Target",
-      title: "Task Manager: End-to-End Testable Product",
-      presenter: { name: "Usman Shahid", roll: "SE-35", initials: "US" },
-      description: "How the Task Manager demo app connects real user workflows to automated validation across UI, API, and persistence.",
+      icon: "layers",
+      tier: "MEMBER 1 · 2024-SE-35",
+      shortTitle: "What is a CI/CD Pipeline?",
+      title: "What is a CI/CD Pipeline?",
+      presenter: { name: "Usman Shahid", roll: "2024-SE-35", initials: "US" },
+      description: "Continuous Integration & Continuous Delivery / Deployment",
       points: [
-        "Users create, toggle, filter, and manage tasks through React components backed by Express endpoints and JSON persistence.",
-        "A dedicated task validator enforces positive rules, malformed input rejection, and exact boundary checks.",
-        "Every Task Manager rule maps directly to Vitest unit tests, Supertest API checks, and React Testing Library UI assertions."
+        "CI: Frequently integrating code changes into a shared repository.",
+        "Automated workflows run checks when configured events occur.",
+        "CD: Preparing validated software for delivery or deployment.",
+        "Pipelines connect building, testing, verification and delivery."
       ],
-      takeaway: "Having a concrete Task Manager target makes every CI/CD and testing metric real and verifiable.",
-      visual: "task-flow",
+      takeaway: "Code → Build → Test → Quality Gate → Delivery",
+      visual: "cicd-overview",
+      parentId: "p-lead",
+      children: []
+    },
+    "p-compare": {
+      id: "p-compare",
+      rank: 3,
+      wing: "product",
+      icon: "cpu",
+      tier: "MEMBER 1 · 2024-SE-35",
+      shortTitle: "Jenkins vs GitLab vs Actions",
+      title: "Jenkins vs GitLab CI/CD vs GitHub Actions",
+      presenter: { name: "Usman Shahid", roll: "2024-SE-35", initials: "US" },
+      description: "Comparing automation platforms",
+      points: [
+        "Jenkins: Open-source automation server; highly customizable through plugins, but requires setup and maintenance.",
+        "GitLab CI/CD: Integrated pipeline system; GitLab Community Edition is open-source, with additional paid tiers.",
+        "GitHub Actions: GitHub-integrated workflows using YAML and hosted or self-hosted runners.",
+        "Cost: All offer ways to get started at low or no cost; usage, hosting and advanced features may incur charges."
+      ],
+      takeaway: "GitHub Actions is convenient for GitHub repositories; Jenkins provides extensive customization.",
+      visual: "platform-matrix",
+      parentId: "p-lead",
+      children: []
+    },
+    "p-why": {
+      id: "p-why",
+      rank: 3,
+      wing: "product",
+      icon: "git",
+      tier: "MEMBER 1 · 2024-SE-35",
+      shortTitle: "Why GitHub Actions + Husky?",
+      title: "Why GitHub Actions + Husky?",
+      presenter: { name: "Usman Shahid", roll: "2024-SE-35", initials: "US" },
+      description: "Two tools working at different stages",
+      points: [
+        "Husky runs configured Git hooks locally.",
+        "GitHub Actions automates checks on remote runners.",
+        "Local checks can identify issues before code is shared.",
+        "Centralized workflows provide consistent verification.",
+        "Together they support early error detection and better development quality."
+      ],
+      takeaway: "Husky checks locally; GitHub Actions verifies centrally.",
+      visual: "coordinated-quality",
       parentId: "p-lead",
       children: []
     },
 
-    // ================= BRANCH 2: UBAIDULLAH SHAHID (SE-37) — GITHUB ACTIONS & CI/CD =================
+    // ================= BRANCH 2: UBAIDULLAH SHAHID (2024-SE-37) — GITHUB ACTIONS WORKFLOW =================
     "a-lead": {
       id: "a-lead",
       rank: 2,
       wing: "actions",
       icon: "bolt",
-      tier: "BRANCH 02 · GITHUB ACTIONS & CI/CD",
-      shortTitle: "GitHub Actions & CI/CD",
-      subCell: "Ubaidullah Shahid · SE-37",
-      title: "GitHub Actions & CI/CD Pipelines",
-      presenter: { name: "Ubaidullah Shahid", roll: "SE-37", initials: "UB" },
-      description: "What CI/CD pipelines and GitHub Actions are, why automation matters in DevOps, and how QualityFlow executes remote verification in ci.yml.",
+      tier: "MEMBER 2 · 2024-SE-37",
+      shortTitle: "GitHub Actions Workflow",
+      subCell: "Ubaidullah Shahid · 2024-SE-37",
+      title: "Introduction to GitHub Actions",
+      presenter: { name: "Ubaidullah Shahid", roll: "2024-SE-37", initials: "UB" },
+      description: "Automating development workflows",
       points: [
-        "GitHub Actions is an event-driven workflow automation and CI/CD engine built directly into GitHub repositories.",
-        "Workflows are defined as versioned YAML files inside .github/workflows/ and executed on clean runner machines.",
-        "In QualityFlow, ci.yml orchestrates parallel checks, artifact collection, a custom Quality Gate, and frontend builds."
+        "GitHub Actions is a workflow automation and CI/CD service.",
+        "Workflows are configured through YAML files.",
+        "They can run on push, pull requests and other events.",
+        "Jobs contain steps that execute commands or reusable actions.",
+        "Jobs can run independently or depend on other jobs."
       ],
-      takeaway: "GitHub Actions turns repository events into repeatable, transparent cloud verification.",
-      visual: "actions-hub",
+      takeaway: "Automate repetitive software development tasks directly in GitHub.",
+      visual: "workflow-anatomy",
       parentId: "qf-root",
-      children: ["a-sdlc", "a-cicd", "a-compare", "a-anatomy", "a-qf-ci", "a-features"]
-    },
-    "a-sdlc": {
-      id: "a-sdlc",
-      rank: 3,
-      wing: "actions",
-      icon: "spark",
-      tier: "SE-37 · SLIDE 2.1",
-      shortTitle: "SDLC & DevOps",
-      title: "SDLC, DevOps & Why Automate?",
-      presenter: { name: "Ubaidullah Shahid", roll: "SE-37", initials: "UB" },
-      description: "Understanding where automated CI/CD sits inside the Software Development Lifecycle and DevOps culture.",
-      points: [
-        "SDLC gives structure (Plan → Design → Build → Test → Deploy → Maintain) instead of ad-hoc coding.",
-        "DevOps bridges Development and Operations with shared ownership, automation, and rapid feedback loops.",
-        "Automation removes inconsistent local environments and detects defects early when they are cheapest to fix."
-      ],
-      takeaway: "Instead of emailing ZIPs or hoping tests ran locally, every commit triggers the exact same automated checks.",
-      visual: "sdlc-loop",
-      parentId: "a-lead",
-      children: []
-    },
-    "a-cicd": {
-      id: "a-cicd",
-      rank: 3,
-      wing: "actions",
-      icon: "bolt",
-      tier: "SE-37 · SLIDE 2.2",
-      shortTitle: "CI vs Delivery vs Deploy",
-      title: "CI, Continuous Delivery & Continuous Deployment",
-      presenter: { name: "Ubaidullah Shahid", roll: "SE-37", initials: "UB" },
-      description: "Three connected practices for integrating code changes safely and keeping software ready to ship.",
-      points: [
-        "Continuous Integration (CI): Developers merge small changes frequently and automated workflows validate every commit.",
-        "Continuous Delivery: Validated code is packaged into build artifacts ready for release (often with manual approval).",
-        "Continuous Deployment: Automatically releases passing changes to production — QualityFlow currently uploads build artifacts after its gate."
-      ],
-      takeaway: "Code → Build → Test → Quality Gate → Package & Deliver.",
-      visual: "cicd-stages",
-      parentId: "a-lead",
-      children: []
-    },
-    "a-compare": {
-      id: "a-compare",
-      rank: 3,
-      wing: "actions",
-      icon: "layers",
-      tier: "SE-37 · SLIDE 2.3",
-      shortTitle: "CI/CD Platforms",
-      title: "Jenkins vs GitLab CI/CD vs GitHub Actions",
-      presenter: { name: "Ubaidullah Shahid", roll: "SE-37", initials: "UB" },
-      description: "Comparing major CI/CD automation platforms and why GitHub Actions fits QualityFlow's workflow.",
-      points: [
-        "Jenkins: Open-source automation server with vast plugin customization, but requires manual server setup and upkeep.",
-        "GitLab CI/CD: Integrated YAML pipeline system with open-source Community Edition and paid enterprise tiers.",
-        "GitHub Actions: Zero-server YAML workflows directly inside GitHub, supporting hosted or self-hosted runners and PR checks."
-      ],
-      takeaway: "For GitHub-hosted projects, GitHub Actions offers seamless event triggers with minimal infrastructure overhead.",
-      visual: "platform-matrix",
-      parentId: "a-lead",
-      children: []
+      children: ["a-anatomy", "a-qf-ci", "a-features", "a-benefits"]
     },
     "a-anatomy": {
       id: "a-anatomy",
       rank: 3,
       wing: "actions",
       icon: "cpu",
-      tier: "SE-37 · SLIDE 2.4",
-      shortTitle: "Workflow Anatomy",
+      tier: "MEMBER 2 · 2024-SE-37",
+      shortTitle: "Anatomy of a Workflow",
       title: "Anatomy of a GitHub Actions Workflow",
-      presenter: { name: "Ubaidullah Shahid", roll: "SE-37", initials: "UB" },
-      description: "Breaking down the YAML building blocks that control when automation starts, what runs, and where it executes.",
+      presenter: { name: "Ubaidullah Shahid", roll: "2024-SE-37", initials: "UB" },
+      description: "Understanding the main components",
       points: [
-        "Events & Triggers (on:): QualityFlow triggers on push (main/develop), pull_request (main), and manual workflow_dispatch.",
-        "Jobs & Runners: Each job (lint, unit, integration, component, security) runs on a fresh GitHub-hosted or self-hosted runner.",
-        "Steps & Dependencies: Steps run reusable actions (uses:) or commands (run:); needs: coordinates job execution order."
+        "Workflow — the complete automation process.",
+        "Event / Trigger — defines when the workflow starts.",
+        "Job — a group of steps executed on a runner.",
+        "Runner — the machine that performs the work.",
+        "Steps — commands or actions performed inside a job."
       ],
-      takeaway: "Event → Workflow (.yml) → Jobs on Runners → Steps → Pass/Fail Results.",
+      takeaway: "Event → Workflow → Jobs → Steps → Results",
       visual: "workflow-anatomy",
       parentId: "a-lead",
       children: []
@@ -1524,17 +1442,20 @@
       rank: 3,
       wing: "actions",
       icon: "check",
-      tier: "SE-37 · SLIDE 2.5",
-      shortTitle: "QualityFlow ci.yml",
-      title: "How QualityFlow Runs ci.yml in Parallel",
-      presenter: { name: "Ubaidullah Shahid", roll: "SE-37", initials: "UB" },
-      description: "Inside QualityFlow's real CI pipeline: five independent quality checks converging on one Quality Gate.",
+      tier: "MEMBER 2 · 2024-SE-37",
+      shortTitle: "QualityFlow CI Workflow",
+      title: "QualityFlow CI Workflow",
+      presenter: { name: "Ubaidullah Shahid", roll: "2024-SE-37", initials: "UB" },
+      description: "How automated checks are organized",
       points: [
-        "Parallel Verification: lint, unit, integration, component, and security jobs run concurrently to keep feedback fast.",
-        "Quality Gate Job: Uses needs: on all five jobs and invokes QualityFlow's custom GitHub Action to enforce policy.",
-        "Dependent Build: The frontend build job runs only after the Quality Gate succeeds, then uploads build artifacts."
+        "Linting checks code quality and formatting.",
+        "Unit tests validate individual application logic.",
+        "Integration tests verify API and database interactions.",
+        "Component tests validate React UI components.",
+        "Security auditing checks project dependencies.",
+        "Quality Gate verifies required checks before the dependent production build."
       ],
-      takeaway: "Parallel checks maximize speed; the dependent Quality Gate blocks broken code from reaching the build stage.",
+      takeaway: "Independent checks can run in parallel before the Quality Gate.",
       visual: "qf-pipeline",
       parentId: "a-lead",
       children: []
@@ -1543,81 +1464,89 @@
       id: "a-features",
       rank: 3,
       wing: "actions",
-      icon: "bolt",
-      tier: "SE-37 · SLIDE 2.6",
-      shortTitle: "Matrix & Artifacts",
-      title: "Matrix Testing, Artifacts & Team Benefits",
-      presenter: { name: "Ubaidullah Shahid", roll: "SE-37", initials: "UB" },
-      description: "Advanced GitHub Actions capabilities that improve cross-environment reliability and debugging transparency.",
+      icon: "layers",
+      tier: "MEMBER 2 · 2024-SE-37",
+      shortTitle: "GitHub Actions Features",
+      title: "GitHub Actions Features in QualityFlow",
+      presenter: { name: "Ubaidullah Shahid", roll: "2024-SE-37", initials: "UB" },
+      description: "More than basic automation",
       points: [
-        "Matrix Strategy: Tests the codebase across multiple Node.js versions and operating systems automatically.",
-        "Artifacts & Logs: Preserves coverage summaries, security reports, build outputs, and step-by-step logs per run.",
-        "Team Value: Eliminates repetitive manual verification and keeps an auditable history of every pull request."
+        "Parallel Jobs — execute independent checks simultaneously.",
+        "Matrix Strategy — test across multiple Node.js versions and operating systems.",
+        "Artifacts — store and share generated build outputs and reports.",
+        "Workflow Logs — inspect individual jobs and steps.",
+        "Security Auditing — identify vulnerable dependencies."
       ],
-      takeaway: "Clean-room runners, matrix testing, and archived artifacts make quality verification transparent for the whole team.",
-      visual: "matrix-grid",
+      takeaway: "These features improve consistency, visibility and testing efficiency.",
+      visual: "actions-features",
+      parentId: "a-lead",
+      children: []
+    },
+    "a-benefits": {
+      id: "a-benefits",
+      rank: 3,
+      wing: "actions",
+      icon: "spark",
+      tier: "MEMBER 2 · 2024-SE-37",
+      shortTitle: "Benefits of GitHub Actions",
+      title: "Benefits of GitHub Actions",
+      presenter: { name: "Ubaidullah Shahid", roll: "2024-SE-37", initials: "UB" },
+      description: "Why automated workflows matter",
+      points: [
+        "Reduces repetitive manual testing tasks.",
+        "Provides consistent execution environments.",
+        "Detects defects earlier in the development lifecycle.",
+        "Supports parallel execution of independent jobs.",
+        "Keeps workflow history and results accessible to the team."
+      ],
+      takeaway: "Automated workflows make software verification repeatable and transparent.",
+      visual: "actions-benefits",
       parentId: "a-lead",
       children: []
     },
 
-    // ================= BRANCH 3: IQRA ASHRAF (SE-19) — HUSKY.JS & QUALITY GATES =================
+    // ================= BRANCH 3: IQRA ASHRAF (2024-SE-19) — HUSKY =================
     "h-lead": {
       id: "h-lead",
       rank: 2,
       wing: "husky",
       icon: "shield",
-      tier: "BRANCH 03 · HUSKY.JS & QUALITY GATES",
-      shortTitle: "Husky.js & Testing",
-      subCell: "Iqra Ashraf · SE-19",
-      title: "Husky.js & Local Quality Gates",
-      presenter: { name: "Iqra Ashraf", roll: "SE-19", initials: "IA" },
-      description: "How Husky.js brings shift-left quality directly to the developer's machine — working alongside QualityFlow's multi-layer testing stack.",
+      tier: "MEMBER 3 · 2024-SE-19",
+      shortTitle: "Husky",
+      subCell: "Iqra Ashraf · 2024-SE-19",
+      title: "Introduction to Husky",
+      presenter: { name: "Iqra Ashraf", roll: "2024-SE-19", initials: "IA" },
+      description: "Git hooks for local development",
       points: [
-        "Husky.js configures and automates native Git hooks right inside the repository so every developer shares the same checks.",
-        "Catches formatting flaws, lint issues, bad commit messages, and exposed secrets before code is ever pushed.",
-        "Pairs with QualityFlow's Vitest, Supertest, React Testing Library, and coverage gates for full lifecycle protection."
+        "Husky simplifies the configuration of Git hooks.",
+        "Git hooks are scripts triggered by Git operations.",
+        "Hooks can run checks before commits and pushes.",
+        "They help prevent avoidable mistakes from entering the repository.",
+        "Husky complements CI/CD tools rather than replacing them."
       ],
-      takeaway: "Husky guards the commit locally; GitHub Actions guards the repository centrally.",
-      visual: "husky-shield",
+      takeaway: "Catch potential problems on the developer's machine.",
+      visual: "hook-lifecycle",
       parentId: "qf-root",
-      children: ["h-pair", "h-how", "h-tools", "h-hooks", "h-testing", "h-coverage"]
-    },
-    "h-pair": {
-      id: "h-pair",
-      rank: 3,
-      wing: "husky",
-      icon: "git",
-      tier: "SE-19 · SLIDE 3.1",
-      shortTitle: "Husky + Actions",
-      title: "Why GitHub Actions + Husky.js Together?",
-      presenter: { name: "Iqra Ashraf", roll: "SE-19", initials: "IA" },
-      description: "Two complementary safety nets operating at different stages of the developer workflow.",
-      points: [
-        "Waiting for remote CI runners just to catch a lint error or bad commit title wastes minutes on every push.",
-        "Husky.js delivers instant sub-second feedback on the developer's machine during git commit and git push.",
-        "Because local hooks can be skipped with --no-verify, GitHub Actions remains the authoritative team verification gate."
-      ],
-      takeaway: "Early local prevention (Husky) + centralized remote verification (Actions) = stronger software quality.",
-      visual: "two-layers",
-      parentId: "h-lead",
-      children: []
+      children: ["h-how", "h-tools", "h-hooks", "h-vs"]
     },
     "h-how": {
       id: "h-how",
       rank: 3,
       wing: "husky",
       icon: "cpu",
-      tier: "SE-19 · SLIDE 3.2",
+      tier: "MEMBER 3 · 2024-SE-19",
       shortTitle: "How Husky Works",
-      title: "How Husky.js Works Under the Hood",
-      presenter: { name: "Iqra Ashraf", roll: "SE-19", initials: "IA" },
-      description: "The local Git hook lifecycle from staging files to blocking or allowing a commit.",
+      title: "How Husky Works",
+      presenter: { name: "Iqra Ashraf", roll: "2024-SE-19", initials: "IA" },
+      description: "The local checking process",
       points: [
-        "Installation runs the npm prepare script (husky), pointing Git's core.hooksPath to the repo's .husky/ directory.",
-        "When a developer runs git commit or git push, Git triggers the corresponding hook script automatically.",
-        "If any check returns a non-zero exit code, the Git command aborts cleanly so the developer can fix the issue immediately."
+        "Developer modifies project files.",
+        "Changes are staged for a Git operation.",
+        "A configured Git hook executes its checks.",
+        "A failing required hook can block the operation.",
+        "The developer corrects the issue and retries."
       ],
-      takeaway: "Versioned .husky/ scripts ensure consistent local validation across every contributor's laptop.",
+      takeaway: "Local validation helps identify problems before sharing code.",
       visual: "hook-lifecycle",
       parentId: "h-lead",
       children: []
@@ -1627,17 +1556,19 @@
       rank: 3,
       wing: "husky",
       icon: "layers",
-      tier: "SE-19 · SLIDE 3.3",
-      shortTitle: "Husky Toolchain",
-      title: "Husky & Supporting Quality Tools",
-      presenter: { name: "Iqra Ashraf", roll: "SE-19", initials: "IA" },
-      description: "Husky orchestrates the hooks while specialized tools inspect staged files, commit messages, and secrets.",
+      tier: "MEMBER 3 · 2024-SE-19",
+      shortTitle: "Husky and Supporting Tools",
+      title: "Husky and Supporting Tools",
+      presenter: { name: "Iqra Ashraf", roll: "2024-SE-19", initials: "IA" },
+      description: "QualityFlow's local quality checks",
       points: [
-        "lint-staged: Targets only staged files in Git so pre-commit checks remain fast even in growing monorepos.",
-        "ESLint & Prettier: Catch code-quality anti-patterns and enforce uniform formatting across QualityFlow.",
-        "Commitlint & Gitleaks: Enforce Conventional Commit structure and detect leaked tokens or credentials before commit."
+        "Husky — configures and triggers local Git hooks.",
+        "lint-staged — runs selected checks on staged files.",
+        "ESLint — identifies code-quality issues.",
+        "Commitlint — validates commit message conventions.",
+        "Gitleaks — checks for exposed secrets."
       ],
-      takeaway: "Husky coordinates the trigger; lint-staged, ESLint, Commitlint, and Gitleaks perform the actual checks.",
+      takeaway: "Husky coordinates the hooks; supporting tools perform the checks.",
       visual: "husky-toolchain",
       parentId: "h-lead",
       children: []
@@ -1647,161 +1578,112 @@
       rank: 3,
       wing: "husky",
       icon: "bolt",
-      tier: "SE-19 · SLIDE 3.4",
-      shortTitle: "Git Hook Types",
+      tier: "MEMBER 3 · 2024-SE-19",
+      shortTitle: "Husky Git Hooks in QualityFlow",
       title: "Husky Git Hooks in QualityFlow",
-      presenter: { name: "Iqra Ashraf", roll: "SE-19", initials: "IA" },
-      description: "Different Git hooks map to different checkpoints across a developer's daily workflow.",
+      presenter: { name: "Iqra Ashraf", roll: "2024-SE-19", initials: "IA" },
+      description: "Different hooks, different responsibilities",
       points: [
-        "pre-commit: Runs lint-staged formatting/lint checks and secret scans right before a commit snapshot is recorded.",
-        "commit-msg: Validates commit message conventions (e.g., feat:, fix:, docs:) via Commitlint.",
-        "pre-push & lifecycle hooks: pre-push runs fast test checks before sharing; post-commit, post-merge, and post-checkout respond to repo updates."
+        "Pre-commit — runs checks before a commit.",
+        "Commit-msg — validates the commit message.",
+        "Pre-push — runs checks before pushing changes.",
+        "Post-commit — runs after a successful commit.",
+        "Post-merge and Post-checkout — respond to repository changes."
       ],
-      takeaway: "Right check at the right hook: fast formatting on commit, deeper tests before push.",
+      takeaway: "Git hooks automate checks around common developer activities.",
       visual: "hook-timeline",
       parentId: "h-lead",
       children: []
     },
-    "h-testing": {
-      id: "h-testing",
+    "h-vs": {
+      id: "h-vs",
       rank: 3,
       wing: "husky",
-      icon: "check",
-      tier: "SE-19 · SLIDE 3.5",
-      shortTitle: "Testing Stack",
-      title: "QualityFlow Multi-Layer Testing Stack",
-      presenter: { name: "Iqra Ashraf", roll: "SE-19", initials: "IA" },
-      description: "How Vitest, Supertest, PostgreSQL, and React Testing Library verify QualityFlow from unit logic to UI.",
+      icon: "git",
+      tier: "MEMBER 3 · 2024-SE-19",
+      shortTitle: "Husky vs GitHub Actions",
+      title: "Husky vs GitHub Actions",
+      presenter: { name: "Iqra Ashraf", roll: "2024-SE-19", initials: "IA" },
+      description: "Local prevention and remote verification",
       points: [
-        "Unit Tests (Vitest): Validate task validator positive, negative, and boundary inputs plus pipeline cycle rules.",
-        "API & DB Integration (Supertest + PostgreSQL): Exercise Express routes and isolated TEST_DATABASE_URL queries safely.",
-        "Component Tests (React Testing Library + jsdom): Render Task Manager forms, simulate typing/clicks, and assert UI output."
+        "Husky executes configured checks locally.",
+        "GitHub Actions executes workflows on configured runners.",
+        "Husky provides immediate feedback during Git operations.",
+        "GitHub Actions offers centralized results for the team.",
+        "Both tools contribute to a stronger quality process."
       ],
-      takeaway: "Unit, integration, and component tests each catch a distinct class of software defects.",
-      visual: "testing-pyramid",
-      parentId: "h-lead",
-      children: []
-    },
-    "h-coverage": {
-      id: "h-coverage",
-      rank: 3,
-      wing: "husky",
-      icon: "shield",
-      tier: "SE-19 · SLIDE 3.6",
-      shortTitle: "Coverage & Security",
-      title: "80% Coverage Policy, Security & Husky vs Actions",
-      presenter: { name: "Iqra Ashraf", roll: "SE-19", initials: "IA" },
-      description: "Measuring executed code paths, scanning dependencies/secrets, and balancing local vs remote checks.",
-      points: [
-        "Vitest V8 Coverage: Tracks statements, branches, functions, and lines — enforcing 80% minimum on the task validator (100% locally verified).",
-        "Security Auditing: Combines npm audit (dependency advisories), Gitleaks (secret scanning), and Trivy (vulnerability checks).",
-        "Combined Defense: Husky gives immediate developer feedback; GitHub Actions enforces unbypassable team verification."
-      ],
-      takeaway: "Coverage + static checks + security scans + dual gates turn quality into measurable engineering evidence.",
-      visual: "coverage-security",
+      takeaway: "Local checks + centralized CI verification = stronger quality control.",
+      visual: "coordinated-quality",
       parentId: "h-lead",
       children: []
     },
 
-    // ================= BRANCH 4: MUHAMMAD FAHAD (SE-10) — ARCHITECTURE, INDUSTRY & FUTURE =================
+    // ================= BRANCH 4: MUHAMMAD FAHAD (2024-SE-10) — QUALITYFLOW ARCHITECTURE =================
     "f-lead": {
       id: "f-lead",
       rank: 2,
       wing: "arch",
       icon: "cpu",
-      tier: "BRANCH 04 · ARCHITECTURE, INDUSTRY & FUTURE",
-      shortTitle: "Architecture & Future",
-      subCell: "Muhammad Fahad · SE-10",
-      title: "Architecture, Industry Use & Future Scope",
-      presenter: { name: "Muhammad Fahad", roll: "SE-10", initials: "MF" },
-      description: "How QualityFlow's monorepo, frontend, backend, and security boundaries fit together — plus real-world industry use and future evolution.",
+      tier: "MEMBER 4 · 2024-SE-10",
+      shortTitle: "QualityFlow Architecture",
+      subCell: "Muhammad Fahad · 2024-SE-10",
+      title: "Complete QualityFlow Architecture",
+      presenter: { name: "Muhammad Fahad", roll: "2024-SE-10", initials: "MF" },
+      description: "Connecting the main components",
       points: [
-        "Connects apps/dashboard, apps/api, and apps/demo-app under one npm workspaces monorepo with Husky and GitHub Actions.",
-        "Enforces strict trust boundaries keeping GitHub tokens and test databases isolated from browser code.",
-        "Maps directly to modern industry Internal Developer Platforms (IDPs) and opens clear paths for future enhancements."
+        "Task Manager — the application being developed and tested.",
+        "Dashboard — presents project and workflow information.",
+        "API — supports backend operations and integrations.",
+        "Husky — supports local Git checks.",
+        "GitHub Actions — runs remote automated workflows."
       ],
-      takeaway: "Clean architecture connects apps, APIs, data, and automation into a maintainable, industry-ready system.",
+      takeaway: "Application + local validation + automated CI workflows.",
       visual: "arch-overview",
       parentId: "qf-root",
-      children: ["f-monorepo", "f-stack", "f-security", "f-industry", "f-balance", "f-future"]
-    },
-    "f-monorepo": {
-      id: "f-monorepo",
-      rank: 3,
-      wing: "arch",
-      icon: "layers",
-      tier: "SE-10 · SLIDE 4.1",
-      shortTitle: "Monorepo & Workspaces",
-      title: "Monorepo Strategy & npm Workspaces (apps/*)",
-      presenter: { name: "Muhammad Fahad", roll: "SE-10", initials: "MF" },
-      description: "Comparing architecture styles and why a modular multi-app monorepo fits QualityFlow cleanly.",
-      points: [
-        "Style Trade-offs: Monoliths stay simple; microservices add deployment autonomy but high operational overhead — QualityFlow uses a multi-app modular monorepo.",
-        "npm Workspaces (apps/*): One root package.json & lockfile coordinates apps/dashboard, apps/api, and apps/demo-app.",
-        "Shared Governance: .github/workflows, .github/actions, scripts/, ESLint, and Husky hooks apply uniformly across all apps."
-      ],
-      takeaway: "Monorepo is a repository strategy that keeps shared tooling and cross-app changes synchronized.",
-      visual: "monorepo-map",
-      parentId: "f-lead",
-      children: []
+      children: ["f-stack", "f-gate", "f-balance", "f-conclusion"]
     },
     "f-stack": {
       id: "f-stack",
       rank: 3,
       wing: "arch",
-      icon: "cpu",
-      tier: "SE-10 · SLIDE 4.2",
-      shortTitle: "Frontend & Backend",
-      title: "Frontend (React + Vite) & Backend (Node + Express)",
-      presenter: { name: "Muhammad Fahad", roll: "SE-10", initials: "MF" },
-      description: "Clean separation of concerns between React user interfaces and layered Express backend services.",
+      icon: "layers",
+      tier: "MEMBER 4 · 2024-SE-10",
+      shortTitle: "QualityFlow Testing Stack",
+      title: "QualityFlow Testing Stack",
+      presenter: { name: "Muhammad Fahad", roll: "2024-SE-10", initials: "MF" },
+      description: "Tools and their responsibilities",
       points: [
-        "Frontend Workspaces: Dashboard (:5173) and Task Manager (:5174) use modular React components bundled with Vite.",
-        "Layered Express API (:5000): Routes accept HTTP → Validators enforce schema/bounds → Services run logic/GitHub calls → Repositories persist data.",
-        "Testability by Design: Isolating validators and repositories lets Vitest and Supertest test business logic without UI coupling."
+        "Vitest — unit testing framework.",
+        "Supertest — API integration testing.",
+        "React Testing Library — React component testing.",
+        "Vitest V8 — code coverage measurement.",
+        "ESLint and Prettier — code quality and formatting.",
+        "npm audit — dependency vulnerability checks."
       ],
-      takeaway: "Layered routes, validators, services, and repositories keep backend logic clean and independently testable.",
-      visual: "layered-arch",
+      takeaway: "Each tool contributes a different quality assurance capability.",
+      visual: "testing-stack",
       parentId: "f-lead",
       children: []
     },
-    "f-security": {
-      id: "f-security",
+    "f-gate": {
+      id: "f-gate",
       rank: 3,
       wing: "arch",
       icon: "shield",
-      tier: "SE-10 · SLIDE 4.3",
-      shortTitle: "Data & Security Bounds",
-      title: "Data Persistence, APIs & Security Boundaries",
-      presenter: { name: "Muhammad Fahad", roll: "SE-10", initials: "MF" },
-      description: "Protecting credentials, separating test databases, and securing communication across system boundaries.",
+      tier: "MEMBER 4 · 2024-SE-10",
+      shortTitle: "Quality Gate & Code Coverage",
+      title: "Quality Gate & Code Coverage",
+      presenter: { name: "Muhammad Fahad", roll: "2024-SE-10", initials: "MF" },
+      description: "Controlling software quality",
       points: [
-        "Credential Isolation: GITHUB_TOKEN lives strictly in server-side .env — never bundled into React or committed to Git.",
-        "Safe Data Separation: Task Manager uses local JSON persistence while DB integration tests target an isolated TEST_DATABASE_URL PostgreSQL instance.",
-        "Cloud Identity Ready: Supports short-lived OIDC tokens in CI/CD workflows instead of long-lived static secrets."
+        "The Quality Gate waits for required testing and quality jobs.",
+        "A failed required check prevents the dependent production build.",
+        "QualityFlow documents an 80% coverage policy for the task validator.",
+        "Build and test results provide visibility into verification.",
+        "Coverage measures tested code, not the absence of all defects."
       ],
-      takeaway: "Clear security boundaries keep tokens off the client and protect shared data during automated tests.",
-      visual: "trust-boundary",
-      parentId: "f-lead",
-      children: []
-    },
-    "f-industry": {
-      id: "f-industry",
-      rank: 3,
-      wing: "arch",
-      icon: "rocket",
-      tier: "SE-10 · SLIDE 4.4",
-      shortTitle: "Industry Use Cases",
-      title: "Industry Use & Real-World Engineering Impact",
-      presenter: { name: "Muhammad Fahad", roll: "SE-10", initials: "MF" },
-      description: "How QualityFlow's core patterns mirror production DevSecOps platforms used across modern software companies.",
-      points: [
-        "Internal Developer Platforms (IDPs): Engineering orgs build unified dashboards (like Backstage) to surface CI health, coverage, and pipeline templates.",
-        "Regulated FinTech & SaaS Releases: Fail-closed Quality Gates with vulnerability scanners (Trivy, Gitleaks, npm audit) block risky builds automatically.",
-        "High-Velocity Shift-Left Teams: Pre-commit Husky hooks + parallel CI runners slash broken-main downtime and code-review friction."
-      ],
-      takeaway: "Every pillar of QualityFlow directly reflects real-world DevSecOps and platform engineering practices.",
-      visual: "industry-grid",
+      takeaway: "Quality gates help prevent changes with failed required checks from proceeding.",
+      visual: "quality-gate",
       parentId: "f-lead",
       children: []
     },
@@ -1810,39 +1692,68 @@
       rank: 3,
       wing: "arch",
       icon: "check",
-      tier: "SE-10 · SLIDE 4.5",
-      shortTitle: "Benefits & Limits",
-      title: "Balanced Evaluation: Benefits & Limitations",
-      presenter: { name: "Muhammad Fahad", roll: "SE-10", initials: "MF" },
-      description: "Honest engineering assessment distinguishing locally verified capabilities from current constraints.",
+      tier: "MEMBER 4 · 2024-SE-10",
+      shortTitle: "Benefits and Limitations",
+      title: "Benefits and Limitations",
+      presenter: { name: "Muhammad Fahad", roll: "2024-SE-10", initials: "MF" },
+      description: "A balanced evaluation of QualityFlow",
       points: [
-        "Key Benefits: Early local & CI defect detection, repeatable automated verification, centralized logs, and policy-gated builds.",
-        "Verified Scope: Local tests, validator coverage, and components are verified; remote GitHub workflow runs and drag-and-drop React Flow are not yet active/verified.",
-        "Operational Realities: Hosted runner minutes have quotas/costs, local hooks can be bypassed (--no-verify), and test suites need ongoing upkeep."
+        "Earlier detection of coding and testing issues.",
+        "Reduced repetitive manual verification.",
+        "Centralized workflow logs and test reports.",
+        "Hosted CI usage may have quotas and costs.",
+        "Local Git hooks can be bypassed.",
+        "Automation still requires maintenance and human review."
       ],
-      takeaway: "Strong engineering states clearly what is verified locally versus what requires live remote verification.",
+      takeaway: "Automation improves quality, but does not eliminate the need for good engineering practices.",
       visual: "balance-scale",
       parentId: "f-lead",
       children: []
     },
-    "f-future": {
-      id: "f-future",
+    "f-conclusion": {
+      id: "f-conclusion",
       rank: 3,
       wing: "arch",
       icon: "rocket",
-      tier: "SE-10 · SLIDE 4.6",
-      shortTitle: "Future & Conclusion",
-      title: "Future Improvements, Roadmap & Conclusion",
-      presenter: { name: "Muhammad Fahad", roll: "SE-10", initials: "MF" },
-      description: "Next-generation upgrades for QualityFlow and final wrap-up of the complete four-branch ecosystem.",
+      tier: "MEMBER 4 · 2024-SE-10",
+      shortTitle: "Conclusion",
+      title: "Conclusion",
+      presenter: { name: "Muhammad Fahad", roll: "2024-SE-10", initials: "MF" },
+      description: "The value of QualityFlow",
       points: [
-        "Interactive Canvas & Live Sync: Enable full drag-and-connect React Flow pipeline editing with live bidirectional GitHub YAML sync.",
-        "Cloud Analytics & Alerts: End-to-end verified GitHub Actions webhooks, historical pass/coverage trends, and Slack/PR summary bots.",
-        "Intelligent Triage & Staging: Automated staging preview deployments and AI-assisted flaky-test & failure root-cause diagnostics."
+        "Demonstrates practical Software Quality Engineering.",
+        "Husky supports early local validation.",
+        "GitHub Actions provides automated remote workflows.",
+        "Testing tools validate code, APIs, components and dependencies.",
+        "Quality Gates connect verification with the build process."
       ],
-      takeaway: "QualityFlow: Built with Husky locally, verified by GitHub Actions in CI, and engineered for continuous growth.",
-      visual: "roadmap",
+      takeaway: "Better software quality through coordinated automation.",
+      visual: "conclusion-flow",
       parentId: "f-lead",
+      children: []
+    },
+
+    // ================= CLOSING SLIDE (22 / 22) =================
+    "closing": {
+      id: "closing",
+      rank: 2,
+      wing: "root",
+      icon: "spark",
+      tier: "CLOSING",
+      shortTitle: "Thank You!",
+      subCell: "Questions & Answers",
+      title: "Thank You!",
+      presenter: { name: "Software Engineering Group", roll: "QualityFlow", initials: "QF" },
+      description: "Questions & Answers",
+      points: [
+        "QualityFlow — Software Quality Engineering",
+        "GitHub Actions + Husky",
+        "Presented by: Software Engineering Group"
+      ],
+      takeawayLabel: "CLOSING",
+      takeaway: "Thank you for your attention.",
+      visual: "closing-card",
+      parentId: "qf-root",
       children: []
     }
   };
@@ -2077,494 +1988,261 @@
       <div class="vp-body">${svgBody}</div>
     `;
 
+    const verticalFlow = (header, badge, steps) => wrap(header, badge, `
+      <svg class="vp-svg" viewBox="0 0 350 220" fill="none">
+        ${steps.map((lbl, i) => {
+          const stepH = steps.length === 3 ? 44 : 34;
+          const gap = steps.length === 3 ? 28 : 18;
+          const startY = steps.length === 3 ? 16 : 14;
+          const y = startY + i * (stepH + gap);
+          const isLast = i === steps.length - 1;
+          return `
+            <rect x="44" y="${y}" width="262" height="${stepH}" rx="10" fill="var(--accent)" fill-opacity="${isLast ? "0.24" : "0.14"}" stroke="var(--accent)" stroke-width="${isLast ? "1.8" : "1.4"}"/>
+            <text x="175" y="${y + stepH / 2 + 4}" text-anchor="middle" fill="currentColor" font-size="11.5" font-weight="800">${lbl}</text>
+            ${!isLast ? `<path d="M175 ${y + stepH} V${y + stepH + gap}" stroke="var(--accent)" stroke-width="1.8" class="anim-dash"/>` : ""}
+          `;
+        }).join("")}
+      </svg>
+    `);
+
     switch (type) {
       case "hero-tree":
-        return wrap("DFS PRESENTATION TREE", "4 BRANCHES · 29 NODES", `
-          <svg class="vp-svg" viewBox="0 0 360 225" fill="none">
-            <rect x="115" y="10" width="130" height="40" rx="10" fill="currentColor" fill-opacity="0.12" stroke="var(--accent)" stroke-width="1.8"/>
-            <text x="180" y="34" text-anchor="middle" fill="currentColor" font-size="13" font-weight="800">QUALITYFLOW</text>
-            <path d="M180 50 V74 M46 74 H314 M46 74 V98 M135 74 V98 M225 74 V98 M314 74 V98" stroke="var(--accent)" stroke-width="1.6" class="anim-dash"/>
+        return wrap("GITHUB ACTIONS + HUSKY", "01 / 22", `
+          <svg class="vp-svg" viewBox="0 0 350 220" fill="none">
+            <rect x="26" y="22" width="298" height="176" rx="18" fill="var(--accent)" fill-opacity="0.14" stroke="var(--accent)" stroke-width="1.8"/>
+            <text x="175" y="64" text-anchor="middle" fill="var(--accent)" font-size="22" font-weight="800">✦</text>
+            <text x="175" y="102" text-anchor="middle" fill="currentColor" font-size="16" font-weight="800">GitHub Actions + Husky</text>
+            <text x="175" y="128" text-anchor="middle" fill="currentColor" opacity="0.8" font-size="11.5">Automated quality workflow</text>
+            <rect x="65" y="148" width="220" height="30" rx="8" fill="var(--accent)" fill-opacity="0.2" stroke="var(--accent)"/>
+            <text x="175" y="167" text-anchor="middle" fill="currentColor" font-size="10.5" font-weight="800" letter-spacing="1.5">BUILD  ·  TEST  ·  VERIFY</text>
+          </svg>
+        `);
+
+      case "gh-workflow-cards":
+        return wrap("GITHUB ACTIONS · WORKFLOW", "4 COMPONENTS", `
+          <svg class="vp-svg" viewBox="0 0 350 220" fill="none">
             ${[
-              { x: 10, lbl: "SE-35", sub: "Product", c: "#60a5fa" },
-              { x: 99, lbl: "SE-37", sub: "Actions", c: "#a78bfa" },
-              { x: 189, lbl: "SE-19", sub: "Husky", c: "#38d9e8" },
-              { x: 278, lbl: "SE-10", sub: "Arch", c: "#34d399" }
-            ].map((b, i) => `
-              <rect x="${b.x}" y="98" width="72" height="44" rx="9" fill="${b.c}" fill-opacity="0.16" stroke="${b.c}" stroke-width="1.5"/>
-              <text x="${b.x + 36}" y="117" text-anchor="middle" fill="currentColor" font-size="11" font-weight="800">${b.lbl}</text>
-              <text x="${b.x + 36}" y="132" text-anchor="middle" fill="currentColor" opacity="0.78" font-size="9.5">${b.sub}</text>
-              <path d="M${b.x + 36} 142 V198" stroke="${b.c}" stroke-width="1.5" stroke-dasharray="3 4"/>
-              <circle cx="${b.x + 36}" cy="164" r="4" fill="${b.c}"/><circle cx="${b.x + 36}" cy="182" r="4" fill="${b.c}"/><circle cx="${b.x + 36}" cy="200" r="4" fill="${b.c}"/>
-            `).join("")}
-            <circle r="4.5" fill="var(--accent)">
-              <animateMotion dur="4.2s" repeatCount="indefinite" path="M180 50 V74 H46 V200 V74 H135 V200 V74 H225 V200 V74 H314 V200"/>
-            </circle>
-          </svg>
-        `);
-
-      case "sqe-pillars":
-        return wrap("QUALITY ENGINEERING RADAR", "4 ATTRIBUTES", `
-          <svg class="vp-svg" viewBox="0 0 340 220" fill="none">
-            <circle cx="170" cy="110" r="82" stroke="var(--accent)" stroke-opacity="0.25" stroke-dasharray="4 5"/>
-            <circle cx="170" cy="110" r="52" stroke="var(--accent)" stroke-opacity="0.4"/>
-            <polygon points="170,36 244,110 170,184 96,110" fill="var(--accent)" fill-opacity="0.14" stroke="var(--accent)" stroke-width="2"/>
-            ${[
-              [170, 22, "Reliability"], [286, 114, "Security"], [170, 206, "Maintainability"], [54, 114, "Testability"]
-            ].map(([x, y, t]) => `
-              <text x="${x}" y="${y}" text-anchor="middle" fill="currentColor" font-size="11.5" font-weight="700">${t}</text>
-            `).join("")}
-            <circle cx="170" cy="110" r="5" fill="var(--accent)"/>
-            <circle r="3.5" fill="var(--accent)"><animateMotion dur="4s" repeatCount="indefinite" path="M170 36 L244 110 L170 184 L96 110 Z"/></circle>
-          </svg>
-        `);
-
-      case "manual-vs-auto":
-        return wrap("MANUAL VS AUTOMATED", "WORKFLOW SHIFT", `
-          <svg class="vp-svg" viewBox="0 0 350 220" fill="none">
-            <rect x="12" y="18" width="145" height="184" rx="14" stroke="currentColor" stroke-opacity="0.2" fill="currentColor" fill-opacity="0.04"/>
-            <text x="84" y="42" text-anchor="middle" fill="currentColor" opacity="0.7" font-size="11" font-weight="800">MANUAL CI/CD</text>
-            <rect x="26" y="60" width="117" height="28" rx="7" fill="#ef4444" fill-opacity="0.15" stroke="#f87171" stroke-width="1"/>
-            <text x="84" y="78" text-anchor="middle" fill="currentColor" font-size="10">Manual test runs</text>
-            <rect x="26" y="102" width="117" height="28" rx="7" fill="#ef4444" fill-opacity="0.15" stroke="#f87171" stroke-width="1"/>
-            <text x="84" y="120" text-anchor="middle" fill="currentColor" font-size="10">Scattered CLI logs</text>
-            <rect x="26" y="144" width="117" height="28" rx="7" fill="#ef4444" fill-opacity="0.15" stroke="#f87171" stroke-width="1"/>
-            <text x="84" y="162" text-anchor="middle" fill="currentColor" font-size="10">Late bug discovery</text>
-
-            <path d="M161 110 H188" stroke="var(--accent)" stroke-width="2.2" class="anim-dash"/>
-
-            <rect x="193" y="18" width="145" height="184" rx="14" stroke="var(--accent)" stroke-width="1.6" fill="var(--accent)" fill-opacity="0.09"/>
-            <text x="265" y="42" text-anchor="middle" fill="var(--accent)" font-size="11" font-weight="800">QUALITYFLOW</text>
-            <rect x="207" y="60" width="117" height="28" rx="7" fill="var(--accent)" fill-opacity="0.2" stroke="var(--accent)"/>
-            <text x="265" y="78" text-anchor="middle" fill="currentColor" font-size="10" font-weight="700">Task Manager Target</text>
-            <rect x="207" y="102" width="117" height="28" rx="7" fill="var(--accent)" fill-opacity="0.2" stroke="var(--accent)"/>
-            <text x="265" y="120" text-anchor="middle" fill="currentColor" font-size="10" font-weight="700">Auto CI + Quality Gate</text>
-            <rect x="207" y="144" width="117" height="28" rx="7" fill="var(--accent)" fill-opacity="0.2" stroke="var(--accent)"/>
-            <text x="265" y="162" text-anchor="middle" fill="currentColor" font-size="10" font-weight="700">Dashboard :5173</text>
-          </svg>
-        `);
-
-      case "three-surfaces":
-        return wrap("PRODUCT ECOSYSTEM", "3 LOCAL APPS", `
-          <svg class="vp-svg" viewBox="0 0 350 220" fill="none">
-            <rect x="22" y="20" width="132" height="58" rx="12" fill="var(--accent)" fill-opacity="0.16" stroke="var(--accent)" stroke-width="1.6"/>
-            <text x="88" y="45" text-anchor="middle" fill="currentColor" font-size="12" font-weight="800">Dashboard</text>
-            <text x="88" y="62" text-anchor="middle" fill="currentColor" opacity="0.72" font-size="10">127.0.0.1:5173</text>
-
-            <rect x="196" y="20" width="132" height="58" rx="12" fill="var(--accent)" fill-opacity="0.16" stroke="var(--accent)" stroke-width="1.6"/>
-            <text x="262" y="45" text-anchor="middle" fill="currentColor" font-size="12" font-weight="800">Task Manager</text>
-            <text x="262" y="62" text-anchor="middle" fill="currentColor" opacity="0.72" font-size="10">127.0.0.1:5174</text>
-
-            <rect x="104" y="138" width="142" height="62" rx="12" fill="currentColor" fill-opacity="0.1" stroke="var(--accent)" stroke-width="1.8"/>
-            <text x="175" y="164" text-anchor="middle" fill="currentColor" font-size="12.5" font-weight="800">Express API</text>
-            <text x="175" y="182" text-anchor="middle" fill="var(--accent)" font-size="10" font-weight="700">127.0.0.1:5000</text>
-
-            <path id="p3a" d="M88 78 V112 H152 V138" stroke="var(--accent)" stroke-width="1.6" class="anim-dash"/>
-            <path id="p3b" d="M262 78 V112 H198 V138" stroke="var(--accent)" stroke-width="1.6" class="anim-dash"/>
-            <circle r="4" fill="var(--accent)"><animateMotion dur="2.2s" repeatCount="indefinite" path="M88 78 V112 H152 V138"/></circle>
-            <circle r="4" fill="var(--accent)"><animateMotion dur="2.2s" begin="1s" repeatCount="indefinite" path="M262 78 V112 H198 V138"/></circle>
-          </svg>
-        `);
-
-      case "dual-lens":
-        return wrap("MONITORING SIGNALS", "WORKFLOW + QUALITY", `
-          <svg class="vp-svg" viewBox="0 0 350 220" fill="none">
-            <rect x="16" y="22" width="150" height="176" rx="14" stroke="var(--accent)" stroke-opacity="0.5" fill="currentColor" fill-opacity="0.06"/>
-            <text x="91" y="46" text-anchor="middle" fill="var(--accent)" font-size="10.5" font-weight="800">WORKFLOW MONITOR</text>
-            ${["Run #42 · Passed", "Duration · 1m 48s", "Artifacts · 5 saved"].map((t, i) => `
-              <rect x="30" y="${66 + i * 40}" width="122" height="28" rx="7" fill="currentColor" fill-opacity="0.08"/>
-              <text x="91" y="${84 + i * 40}" text-anchor="middle" fill="currentColor" font-size="10">${t}</text>
-            `).join("")}
-
-            <rect x="184" y="22" width="150" height="176" rx="14" stroke="var(--accent)" stroke-width="1.7" fill="var(--accent)" fill-opacity="0.1"/>
-            <text x="259" y="46" text-anchor="middle" fill="var(--accent)" font-size="10.5" font-weight="800">QUALITY MONITOR</text>
-            ${["0 Failed Tests", "Validator Cov ≥ 80%", "0 High/Crit CVEs"].map((t, i) => `
-              <rect x="198" y="${66 + i * 40}" width="122" height="28" rx="7" fill="var(--accent)" fill-opacity="0.18"/>
-              <text x="259" y="${84 + i * 40}" text-anchor="middle" fill="currentColor" font-size="10" font-weight="700">${t}</text>
+              [20, 24, "Workflow", "Works consistently"],
+              [184, 24, "Runner", "Easier to update"],
+              [20, 118, "Jobs", "Protects data"],
+              [184, 118, "Steps", "Responds efficiently"]
+            ].map(([x, y, t, s]) => `
+              <rect x="${x}" y="${y}" width="146" height="76" rx="13" fill="var(--accent)" fill-opacity="0.14" stroke="var(--accent)" stroke-width="1.5"/>
+              <text x="${x + 73}" y="${y + 34}" text-anchor="middle" fill="currentColor" font-size="12.5" font-weight="800">${t}</text>
+              <text x="${x + 73}" y="${y + 54}" text-anchor="middle" fill="currentColor" opacity="0.78" font-size="10">${s}</text>
             `).join("")}
           </svg>
         `);
 
-      case "dag-builder":
-        return wrap("PIPELINE DAG & CYCLE CHECK", "ACYCLIC GRAPH", `
+      case "husky-local-hooks":
+        return wrap("HUSKY · LOCAL GIT HOOKS", "5 HOOKS", `
           <svg class="vp-svg" viewBox="0 0 350 220" fill="none">
-            ${["Lint", "Unit", "Integ", "Comp", "Sec"].map((lbl, i) => {
-              const x = 18 + i * 64;
+            ${["pre-commit", "commit-msg", "pre-push", "post-commit", "post-merge"].map((h, i) => {
+              const y = 16 + i * 38;
               return `
-                <rect x="${x}" y="20" width="54" height="32" rx="8" fill="var(--accent)" fill-opacity="0.18" stroke="var(--accent)"/>
-                <text x="${x + 27}" y="40" text-anchor="middle" fill="currentColor" font-size="10.5" font-weight="700">${lbl}</text>
-                <path d="M${x + 27} 52 V86 L175 104" stroke="var(--accent)" stroke-opacity="0.7" stroke-width="1.4" class="anim-dash"/>
+                <rect x="44" y="${y}" width="262" height="28" rx="8" fill="var(--accent)" fill-opacity="0.16" stroke="var(--accent)" stroke-width="1.4"/>
+                <text x="175" y="${y + 18}" text-anchor="middle" fill="currentColor" font-size="11.5" font-weight="800">${h}</text>
               `;
             }).join("")}
-            <rect x="105" y="104" width="140" height="38" rx="10" fill="var(--accent)" fill-opacity="0.24" stroke="var(--accent)" stroke-width="1.8"/>
-            <text x="175" y="127" text-anchor="middle" fill="currentColor" font-size="12" font-weight="800">QUALITY GATE</text>
-            <path d="M175 142 V164" stroke="var(--accent)" stroke-width="2" class="anim-dash"/>
-            <rect x="118" y="164" width="114" height="36" rx="10" fill="currentColor" fill-opacity="0.1" stroke="var(--accent)"/>
-            <text x="175" y="186" text-anchor="middle" fill="currentColor" font-size="11.5" font-weight="700">Frontend Build</text>
           </svg>
         `);
 
-      case "quality-engine":
-        return wrap("FAIL-CLOSED POLICY ENGINE", "80% THRESHOLD", `
-          <svg class="vp-svg" viewBox="0 0 350 220" fill="none">
-            <circle cx="84" cy="110" r="54" stroke="currentColor" stroke-opacity="0.15" stroke-width="10"/>
-            <circle cx="84" cy="110" r="54" stroke="var(--accent)" stroke-width="10" stroke-linecap="round" stroke-dasharray="272 340" transform="rotate(-90 84 110)"/>
-            <text x="84" y="108" text-anchor="middle" fill="currentColor" font-size="22" font-weight="800">80%+</text>
-            <text x="84" y="126" text-anchor="middle" fill="currentColor" opacity="0.7" font-size="9.5">MIN COVERAGE</text>
-
-            ${[
-              "✓ Failed Tests == 0",
-              "✓ Lint Errors == 0",
-              "✓ High/Crit CVEs == 0",
-              "✕ Missing Report → FAIL"
-            ].map((txt, i) => `
-              <rect x="162" y="${30 + i * 42}" width="172" height="32" rx="8" fill="${i === 3 ? "#ef4444" : "var(--accent)"}" fill-opacity="0.16" stroke="${i === 3 ? "#f87171" : "var(--accent)"}"/>
-              <text x="248" y="${50 + i * 42}" text-anchor="middle" fill="currentColor" font-size="10.5" font-weight="700">${txt}</text>
-            `).join("")}
-          </svg>
-        `);
-
-      case "task-flow":
-        return wrap("TASK MANAGER TARGET", "INPUT → VERIFY", `
-          <svg class="vp-svg" viewBox="0 0 350 220" fill="none">
-            <rect x="18" y="28" width="142" height="164" rx="14" stroke="var(--accent)" stroke-width="1.5" fill="currentColor" fill-opacity="0.06"/>
-            <text x="89" y="52" text-anchor="middle" fill="var(--accent)" font-size="11" font-weight="800">TASK MANAGER UI</text>
-            <rect x="32" y="66" width="114" height="24" rx="6" fill="currentColor" fill-opacity="0.12"/>
-            <text x="42" y="82" fill="currentColor" font-size="9.5">Add CI test suite...</text>
-            <rect x="32" y="102" width="114" height="24" rx="6" fill="var(--accent)" fill-opacity="0.26"/>
-            <text x="89" y="118" text-anchor="middle" fill="currentColor" font-size="10" font-weight="700">+ Create Task</text>
-            <rect x="32" y="138" width="114" height="38" rx="6" fill="currentColor" fill-opacity="0.08"/>
-            <text x="89" y="161" text-anchor="middle" fill="currentColor" font-size="9.5">✓ Saved to JSON</text>
-
-            <path d="M160 110 H198" stroke="var(--accent)" stroke-width="2" class="anim-dash"/>
-
-            <rect x="198" y="42" width="134" height="136" rx="14" stroke="var(--accent)" fill="var(--accent)" fill-opacity="0.1"/>
-            <text x="265" y="68" text-anchor="middle" fill="var(--accent)" font-size="11" font-weight="800">TEST COVERAGE</text>
-            <text x="265" y="96" text-anchor="middle" fill="currentColor" font-size="10.5">• Vitest Validator</text>
-            <text x="265" y="122" text-anchor="middle" fill="currentColor" font-size="10.5">• Supertest API</text>
-            <text x="265" y="148" text-anchor="middle" fill="currentColor" font-size="10.5">• RTL Form UI</text>
-          </svg>
-        `);
-
-      case "actions-hub":
-      case "workflow-anatomy":
-        return wrap("GITHUB ACTIONS BLUEPRINT", ".GITHUB/WORKFLOWS", `
-          <svg class="vp-svg" viewBox="0 0 350 220" fill="none">
-            <rect x="95" y="14" width="160" height="40" rx="10" fill="var(--accent)" fill-opacity="0.2" stroke="var(--accent)" stroke-width="1.6"/>
-            <text x="175" y="38" text-anchor="middle" fill="currentColor" font-size="11.5" font-weight="800">Event: push / pull_request</text>
-            <path d="M175 54 V78 M86 78 H264 M86 78 V98 M264 78 V98" stroke="var(--accent)" stroke-width="1.6" class="anim-dash"/>
-            <rect x="20" y="98" width="132" height="52" rx="10" fill="currentColor" fill-opacity="0.08" stroke="var(--accent)"/>
-            <text x="86" y="120" text-anchor="middle" fill="currentColor" font-size="11" font-weight="700">Job A (Runner)</text>
-            <text x="86" y="136" text-anchor="middle" fill="currentColor" opacity="0.72" font-size="9.5">checkout → setup → lint</text>
-            <rect x="198" y="98" width="132" height="52" rx="10" fill="currentColor" fill-opacity="0.08" stroke="var(--accent)"/>
-            <text x="264" y="120" text-anchor="middle" fill="currentColor" font-size="11" font-weight="700">Job B (Runner)</text>
-            <text x="264" y="136" text-anchor="middle" fill="currentColor" opacity="0.72" font-size="9.5">checkout → test → report</text>
-            <path d="M86 150 V170 H264 V150 M175 170 V184" stroke="var(--accent)" stroke-width="1.5"/>
-            <rect x="108" y="184" width="134" height="28" rx="8" fill="var(--accent)" fill-opacity="0.25" stroke="var(--accent)"/>
-            <text x="175" y="202" text-anchor="middle" fill="currentColor" font-size="10.5" font-weight="800">Workflow Result ✓</text>
-          </svg>
-        `);
-
-      case "sdlc-loop":
-        return wrap("DEVOPS CONTINUOUS LOOP", "PLAN → OPERATE", `
-          <svg class="vp-svg" viewBox="0 0 350 220" fill="none">
-            <path d="M110 70 C50 70, 50 155, 110 155 C155 155, 195 70, 240 70 C300 70, 300 155, 240 155 C195 155, 155 70, 110 70 Z" stroke="var(--accent)" stroke-width="3" stroke-opacity="0.45"/>
-            <circle r="6" fill="var(--accent)">
-              <animateMotion dur="4.5s" repeatCount="indefinite" path="M110 70 C50 70, 50 155, 110 155 C155 155, 195 70, 240 70 C300 70, 300 155, 240 155 C195 155, 155 70, 110 70 Z"/>
-            </circle>
-            <text x="95" y="116" text-anchor="middle" fill="currentColor" font-size="12" font-weight="800">DEV</text>
-            <text x="255" y="116" text-anchor="middle" fill="currentColor" font-size="12" font-weight="800">OPS</text>
-            <text x="175" y="42" text-anchor="middle" fill="var(--accent)" font-size="10.5" font-weight="700">Automated CI/CD Bridge</text>
-            <text x="175" y="192" text-anchor="middle" fill="currentColor" opacity="0.75" font-size="10">Plan · Code · Build · Test · Deliver</text>
-          </svg>
-        `);
-
-      case "cicd-stages":
-        return wrap("CI/CD CONVEYOR", "CODE → DELIVERY", `
-          <svg class="vp-svg" viewBox="0 0 350 220" fill="none">
-            <line x1="25" y1="120" x2="325" y2="120" stroke="var(--accent)" stroke-width="3" stroke-opacity="0.45"/>
-            ${[
-              [48, "1. Code", "Commit"], [132, "2. CI Test", "Auto"], [216, "3. Gate", "Policy"], [300, "4. Build", "Artifact"]
-            ].map(([x, t, s]) => `
-              <rect x="${x - 36}" y="76" width="72" height="54" rx="11" fill="var(--accent)" fill-opacity="0.16" stroke="var(--accent)" stroke-width="1.5"/>
-              <text x="${x}" y="100" text-anchor="middle" fill="currentColor" font-size="11" font-weight="800">${t}</text>
-              <text x="${x}" y="116" text-anchor="middle" fill="currentColor" opacity="0.72" font-size="9.5">${s}</text>
-            `).join("")}
-            <circle r="5" cy="148" fill="var(--accent)">
-              <animate attributeName="cx" values="30;320;30" dur="4.2s" repeatCount="indefinite"/>
-            </circle>
-            <text x="175" y="176" text-anchor="middle" fill="currentColor" opacity="0.78" font-size="10">QualityFlow packages validated artifacts after Quality Gate</text>
-          </svg>
-        `);
+      case "cicd-overview":
+        return verticalFlow("QUALITYFLOW · VISUAL OVERVIEW", "CI/CD", [
+          "Code changes",
+          "Build + Test",
+          "Quality Gate",
+          "Delivery"
+        ]);
 
       case "platform-matrix":
-        return wrap("CI/CD PLATFORM SNAPSHOT", "CHOSEN ENGINE", `
+        return wrap("QUALITYFLOW · VISUAL OVERVIEW", "3 PLATFORMS", `
           <svg class="vp-svg" viewBox="0 0 350 220" fill="none">
             <rect x="20" y="22" width="146" height="72" rx="12" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.22"/>
             <text x="93" y="48" text-anchor="middle" fill="currentColor" font-size="12" font-weight="800">Jenkins</text>
-            <text x="93" y="68" text-anchor="middle" fill="currentColor" opacity="0.7" font-size="9.5">Plugins · Self-managed</text>
+            <text x="93" y="68" text-anchor="middle" fill="currentColor" opacity="0.72" font-size="9.5">Open-source · self-managed</text>
 
             <rect x="184" y="22" width="146" height="72" rx="12" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.22"/>
             <text x="257" y="48" text-anchor="middle" fill="currentColor" font-size="12" font-weight="800">GitLab CI/CD</text>
-            <text x="257" y="68" text-anchor="middle" fill="currentColor" opacity="0.7" font-size="9.5">Integrated · Tiered YAML</text>
+            <text x="257" y="68" text-anchor="middle" fill="currentColor" opacity="0.72" font-size="9.5">Integrated · tiered plans</text>
 
             <rect x="20" y="112" width="310" height="86" rx="14" fill="var(--accent)" fill-opacity="0.18" stroke="var(--accent)" stroke-width="2"/>
-            <text x="175" y="144" text-anchor="middle" fill="currentColor" font-size="14" font-weight="800">★ GitHub Actions (QualityFlow)</text>
-            <text x="175" y="168" text-anchor="middle" fill="currentColor" opacity="0.85" font-size="10.5">Native GitHub YAML · Parallel Jobs · Hosted Runners</text>
+            <text x="175" y="144" text-anchor="middle" fill="currentColor" font-size="14" font-weight="800">GitHub Actions</text>
+            <text x="175" y="168" text-anchor="middle" fill="currentColor" opacity="0.85" font-size="10.5">GitHub-integrated · YAML</text>
           </svg>
         `);
+
+      case "coordinated-quality":
+        return wrap("QUALITYFLOW · VISUAL OVERVIEW", "LOCAL + REMOTE", `
+          <svg class="vp-svg" viewBox="0 0 350 220" fill="none">
+            <rect x="20" y="24" width="132" height="78" rx="14" fill="var(--accent)" fill-opacity="0.16" stroke="var(--accent)" stroke-width="1.6"/>
+            <text x="86" y="54" text-anchor="middle" fill="currentColor" font-size="12.5" font-weight="800">Husky</text>
+            <text x="86" y="75" text-anchor="middle" fill="currentColor" opacity="0.8" font-size="10">Local Git hooks</text>
+
+            <text x="175" y="68" text-anchor="middle" fill="var(--accent)" font-size="20" font-weight="800">+</text>
+
+            <rect x="198" y="24" width="132" height="78" rx="14" fill="var(--accent)" fill-opacity="0.16" stroke="var(--accent)" stroke-width="1.6"/>
+            <text x="264" y="54" text-anchor="middle" fill="currentColor" font-size="12.5" font-weight="800">GitHub Actions</text>
+            <text x="264" y="75" text-anchor="middle" fill="currentColor" opacity="0.8" font-size="10">Remote CI</text>
+
+            <path d="M86 102 V120 H264 V102 M175 120 V132" stroke="var(--accent)" stroke-width="1.6" class="anim-dash"/>
+
+            <rect x="34" y="132" width="282" height="66" rx="14" fill="var(--accent)" fill-opacity="0.22" stroke="var(--accent)" stroke-width="1.8"/>
+            <text x="175" y="160" text-anchor="middle" fill="currentColor" font-size="12.5" font-weight="800">Coordinated quality</text>
+            <text x="175" y="180" text-anchor="middle" fill="currentColor" opacity="0.82" font-size="10">Local feedback + central verification</text>
+          </svg>
+        `);
+
+      case "workflow-anatomy":
+        return verticalFlow("QUALITYFLOW · VISUAL OVERVIEW", "WORKFLOW", [
+          "Event / Trigger",
+          "Workflow",
+          "Jobs + Steps",
+          "Results"
+        ]);
 
       case "qf-pipeline":
-        return wrap("QUALITYFLOW CI.YML", "5 PARALLEL + GATE", `
+        return verticalFlow("QUALITYFLOW · VISUAL OVERVIEW", "CI WORKFLOW", [
+          "Lint · Unit · Integration",
+          "Quality Gate",
+          "Build after checks pass"
+        ]);
+
+      case "actions-features":
+        return wrap("QUALITYFLOW · VISUAL OVERVIEW", "4 FEATURES", `
           <svg class="vp-svg" viewBox="0 0 350 220" fill="none">
-            ${["lint", "unit", "integ", "comp", "sec"].map((j, i) => {
-              const y = 16 + i * 38;
-              return `
-                <rect x="16" y="${y}" width="84" height="28" rx="7" fill="var(--accent)" fill-opacity="0.18" stroke="var(--accent)"/>
-                <text x="58" y="${y + 18}" text-anchor="middle" fill="currentColor" font-size="10.5" font-weight="700">${j}</text>
-                <path d="M100 ${y + 14} H145 L165 110" stroke="var(--accent)" stroke-width="1.3" class="anim-dash"/>
-              `;
-            }).join("")}
-            <rect x="165" y="84" width="88" height="52" rx="11" fill="var(--accent)" fill-opacity="0.28" stroke="var(--accent)" stroke-width="2"/>
-            <text x="209" y="107" text-anchor="middle" fill="currentColor" font-size="11" font-weight="800">QUALITY</text>
-            <text x="209" y="122" text-anchor="middle" fill="currentColor" font-size="11" font-weight="800">GATE</text>
-            <path d="M253 110 H274" stroke="var(--accent)" stroke-width="2" class="anim-dash"/>
-            <rect x="274" y="88" width="64" height="44" rx="10" fill="currentColor" fill-opacity="0.1" stroke="var(--accent)"/>
-            <text x="306" y="114" text-anchor="middle" fill="currentColor" font-size="10.5" font-weight="800">BUILD</text>
+            ${[
+              [20, 24, "Parallel jobs"],
+              [184, 24, "Matrix testing"],
+              [20, 118, "Artifacts"],
+              [184, 118, "Workflow logs"]
+            ].map(([x, y, t]) => `
+              <rect x="${x}" y="${y}" width="146" height="76" rx="13" fill="var(--accent)" fill-opacity="0.16" stroke="var(--accent)" stroke-width="1.5"/>
+              <text x="${x + 73}" y="${y + 43}" text-anchor="middle" fill="currentColor" font-size="12.5" font-weight="800">${t}</text>
+            `).join("")}
           </svg>
         `);
 
-      case "matrix-grid":
-        return wrap("MATRIX & ARTIFACTS", "CROSS-ENV TESTS", `
+      case "actions-benefits":
+        return wrap("QUALITYFLOW · VISUAL OVERVIEW", "4 BENEFITS", `
           <svg class="vp-svg" viewBox="0 0 350 220" fill="none">
-            <text x="90" y="34" text-anchor="middle" fill="var(--accent)" font-size="10.5" font-weight="800">NODE 20</text>
-            <text x="200" y="34" text-anchor="middle" fill="var(--accent)" font-size="10.5" font-weight="800">NODE 22</text>
-            <rect x="44" y="48" width="92" height="40" rx="9" fill="var(--accent)" fill-opacity="0.18" stroke="var(--accent)"/><text x="90" y="72" text-anchor="middle" fill="currentColor" font-size="10.5" font-weight="700">Ubuntu ✓</text>
-            <rect x="154" y="48" width="92" height="40" rx="9" fill="var(--accent)" fill-opacity="0.18" stroke="var(--accent)"/><text x="200" y="72" text-anchor="middle" fill="currentColor" font-size="10.5" font-weight="700">Ubuntu ✓</text>
-            <rect x="44" y="102" width="92" height="40" rx="9" fill="var(--accent)" fill-opacity="0.18" stroke="var(--accent)"/><text x="90" y="126" text-anchor="middle" fill="currentColor" font-size="10.5" font-weight="700">Windows ✓</text>
-            <rect x="154" y="102" width="92" height="40" rx="9" fill="var(--accent)" fill-opacity="0.18" stroke="var(--accent)"/><text x="200" y="126" text-anchor="middle" fill="currentColor" font-size="10.5" font-weight="700">Windows ✓</text>
-            <rect x="262" y="48" width="74" height="94" rx="11" fill="currentColor" fill-opacity="0.08" stroke="var(--accent)"/>
-            <text x="299" y="88" text-anchor="middle" fill="var(--accent)" font-size="10" font-weight="800">ARTIFACTS</text>
-            <text x="299" y="108" text-anchor="middle" fill="currentColor" font-size="9.5">Coverage</text>
-            <text x="299" y="124" text-anchor="middle" fill="currentColor" font-size="9.5">Dist ZIP</text>
-            <text x="175" y="182" text-anchor="middle" fill="currentColor" opacity="0.75" font-size="10">Consistent runner logs &amp; preserved reports</text>
-          </svg>
-        `);
-
-      case "husky-shield":
-      case "two-layers":
-        return wrap("TWO-LAYER DEFENSE", "LOCAL + REMOTE", `
-          <svg class="vp-svg" viewBox="0 0 350 220" fill="none">
-            <rect x="16" y="84" width="76" height="48" rx="10" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-opacity="0.3"/>
-            <text x="54" y="112" text-anchor="middle" fill="currentColor" font-size="11" font-weight="700">git commit</text>
-            <path d="M92 108 H120" stroke="var(--accent)" stroke-width="2" class="anim-dash"/>
-            <rect x="120" y="54" width="100" height="108" rx="14" fill="var(--accent)" fill-opacity="0.18" stroke="var(--accent)" stroke-width="2"/>
-            <text x="170" y="84" text-anchor="middle" fill="var(--accent)" font-size="11" font-weight="800">LAYER 1: HUSKY</text>
-            <text x="170" y="106" text-anchor="middle" fill="currentColor" font-size="10">lint-staged</text>
-            <text x="170" y="124" text-anchor="middle" fill="currentColor" font-size="10">Commitlint</text>
-            <text x="170" y="142" text-anchor="middle" fill="currentColor" font-size="10">Gitleaks</text>
-            <path d="M220 108 H246" stroke="var(--accent)" stroke-width="2" class="anim-dash"/>
-            <rect x="246" y="54" width="90" height="108" rx="14" fill="currentColor" fill-opacity="0.08" stroke="var(--accent)"/>
-            <text x="291" y="84" text-anchor="middle" fill="var(--accent)" font-size="10.5" font-weight="800">LAYER 2: CI</text>
-            <text x="291" y="108" text-anchor="middle" fill="currentColor" font-size="10">GitHub</text>
-            <text x="291" y="124" text-anchor="middle" fill="currentColor" font-size="10">Actions</text>
-            <text x="291" y="142" text-anchor="middle" fill="currentColor" font-size="10">Quality Gate</text>
+            ${[
+              [20, 24, "Early feedback"],
+              [184, 24, "Repeatability"],
+              [20, 118, "Visibility"],
+              [184, 118, "Efficiency"]
+            ].map(([x, y, t]) => `
+              <rect x="${x}" y="${y}" width="146" height="76" rx="13" fill="var(--accent)" fill-opacity="0.16" stroke="var(--accent)" stroke-width="1.5"/>
+              <text x="${x + 73}" y="${y + 43}" text-anchor="middle" fill="currentColor" font-size="12.5" font-weight="800">${t}</text>
+            `).join("")}
           </svg>
         `);
 
       case "hook-lifecycle":
-        return wrap("GIT HOOK EXECUTION", "EXIT CODE GATE", `
-          <svg class="vp-svg" viewBox="0 0 350 220" fill="none">
-            <rect x="22" y="24" width="110" height="40" rx="10" fill="currentColor" fill-opacity="0.1" stroke="var(--accent)"/><text x="77" y="48" text-anchor="middle" fill="currentColor" font-size="11" font-weight="700">1. git add .</text>
-            <path d="M132 44 H168" stroke="var(--accent)" stroke-width="2" class="anim-dash"/>
-            <rect x="168" y="24" width="160" height="40" rx="10" fill="var(--accent)" fill-opacity="0.2" stroke="var(--accent)"/><text x="248" y="48" text-anchor="middle" fill="currentColor" font-size="11" font-weight="700">2. .husky/pre-commit</text>
-            <path d="M248 64 V94" stroke="var(--accent)" stroke-width="2"/>
-            <polygon points="248,94 294,122 248,150 202,122" fill="var(--accent)" fill-opacity="0.18" stroke="var(--accent)" stroke-width="1.6"/>
-            <text x="248" y="126" text-anchor="middle" fill="currentColor" font-size="10.5" font-weight="800">Exit 0?</text>
-            <path d="M202 122 H112 V158" stroke="#f87171" stroke-width="1.8"/>
-            <rect x="28" y="158" width="144" height="36" rx="9" fill="#ef4444" fill-opacity="0.16" stroke="#f87171"/><text x="100" y="180" text-anchor="middle" fill="currentColor" font-size="10.5" font-weight="700">✕ Commit Blocked</text>
-            <path d="M248 150 V158" stroke="#34d399" stroke-width="1.8"/>
-            <rect x="192" y="158" width="136" height="36" rx="9" fill="#10b981" fill-opacity="0.18" stroke="#34d399"/><text x="260" y="180" text-anchor="middle" fill="currentColor" font-size="10.5" font-weight="700">✓ Commit Recorded</text>
-          </svg>
-        `);
+        return verticalFlow("QUALITYFLOW · VISUAL OVERVIEW", "LOCAL CHECKS", [
+          "Edit files",
+          "Git operation",
+          "Husky hook",
+          "Pass / Block"
+        ]);
 
       case "husky-toolchain":
-        return wrap("LOCAL QUALITY TOOLCHAIN", "4 INSPECTORS", `
+        return wrap("QUALITYFLOW · VISUAL OVERVIEW", "5 TOOLS", `
           <svg class="vp-svg" viewBox="0 0 350 220" fill="none">
-            ${[
-              [20, 24, "lint-staged", "Runs only on staged files"],
-              [184, 24, "ESLint + Prettier", "Style & code rules"],
-              [20, 118, "Commitlint", "feat: / fix: conventions"],
-              [184, 118, "Gitleaks", "Blocks leaked secrets"]
-            ].map(([x, y, t, s]) => `
-              <rect x="${x}" y="${y}" width="146" height="76" rx="13" fill="var(--accent)" fill-opacity="0.14" stroke="var(--accent)" stroke-width="1.5"/>
-              <text x="${x + 73}" y="${y + 34}" text-anchor="middle" fill="currentColor" font-size="12" font-weight="800">${t}</text>
-              <text x="${x + 73}" y="${y + 54}" text-anchor="middle" fill="currentColor" opacity="0.75" font-size="9.5">${s}</text>
-            `).join("")}
+            ${["Husky · Hooks", "lint-staged", "ESLint", "Commitlint", "Gitleaks"].map((t, i) => {
+              const y = 16 + i * 38;
+              return `
+                <rect x="44" y="${y}" width="262" height="28" rx="8" fill="var(--accent)" fill-opacity="${i === 0 ? "0.24" : "0.14"}" stroke="var(--accent)" stroke-width="${i === 0 ? "1.8" : "1.4"}"/>
+                <text x="175" y="${y + 18}" text-anchor="middle" fill="currentColor" font-size="11.5" font-weight="800">${t}</text>
+              `;
+            }).join("")}
           </svg>
         `);
 
       case "hook-timeline":
-        return wrap("HUSKY HOOK CHECKPOINTS", "GIT LIFECYCLE", `
+        return wrap("QUALITYFLOW · VISUAL OVERVIEW", "6 HOOKS", `
           <svg class="vp-svg" viewBox="0 0 350 220" fill="none">
-            <line x1="28" y1="68" x2="322" y2="68" stroke="var(--accent)" stroke-width="2.5" stroke-opacity="0.45"/>
             ${[
-              [62, "pre-commit", "lint-staged"],
-              [175, "commit-msg", "Commitlint"],
-              [288, "pre-push", "Fast Tests"]
-            ].map(([x, t, s]) => `
-              <circle cx="${x}" cy="68" r="9" fill="var(--accent)"/>
-              <text x="${x}" y="44" text-anchor="middle" fill="currentColor" font-size="11" font-weight="800">${t}</text>
-              <text x="${x}" y="94" text-anchor="middle" fill="currentColor" opacity="0.78" font-size="9.5">${s}</text>
-            `).join("")}
-            <rect x="28" y="128" width="294" height="62" rx="12" fill="currentColor" fill-opacity="0.06" stroke="var(--accent)" stroke-opacity="0.5"/>
-            <text x="175" y="153" text-anchor="middle" fill="var(--accent)" font-size="10.5" font-weight="800">REPO SYNC HOOKS</text>
-            <text x="175" y="173" text-anchor="middle" fill="currentColor" font-size="10">post-commit · post-merge · post-checkout</text>
-          </svg>
-        `);
-
-      case "testing-pyramid":
-        return wrap("QUALITYFLOW TESTING PYRAMID", "3 TEST LAYERS", `
-          <svg class="vp-svg" viewBox="0 0 350 220" fill="none">
-            <polygon points="175,20 228,82 122,82" fill="var(--accent)" fill-opacity="0.32" stroke="var(--accent)" stroke-width="1.6"/>
-            <text x="175" y="66" text-anchor="middle" fill="currentColor" font-size="10.5" font-weight="800">RTL + jsdom</text>
-            <polygon points="118,90 232,90 268,140 82,140" fill="var(--accent)" fill-opacity="0.2" stroke="var(--accent)" stroke-width="1.6"/>
-            <text x="175" y="120" text-anchor="middle" fill="currentColor" font-size="11" font-weight="800">Supertest + PostgreSQL</text>
-            <polygon points="78,148 272,148 308,196 42,196" fill="var(--accent)" fill-opacity="0.12" stroke="var(--accent)" stroke-width="1.6"/>
-            <text x="175" y="177" text-anchor="middle" fill="currentColor" font-size="11.5" font-weight="800">Vitest Unit Tests (Validators &amp; DAG)</text>
-          </svg>
-        `);
-
-      case "coverage-security":
-        return wrap("COVERAGE & SECURITY", "V8 + AUDIT STACK", `
-          <svg class="vp-svg" viewBox="0 0 350 220" fill="none">
-            <rect x="22" y="24" width="142" height="172" rx="14" fill="var(--accent)" fill-opacity="0.12" stroke="var(--accent)"/>
-            <text x="93" y="54" text-anchor="middle" fill="var(--accent)" font-size="11" font-weight="800">VALIDATOR COV</text>
-            <text x="93" y="106" text-anchor="middle" fill="currentColor" font-size="34" font-weight="800">100%</text>
-            <text x="93" y="132" text-anchor="middle" fill="currentColor" opacity="0.78" font-size="10">Policy min: 80%</text>
-            <text x="93" y="162" text-anchor="middle" fill="currentColor" opacity="0.7" font-size="9">Stmt · Branch · Fn · Line</text>
-
-            ${[
-              ["npm audit", "Dependency CVEs"],
-              ["Gitleaks", "Secret detection"],
-              ["Trivy", "Security scanner"]
-            ].map(([t, s], i) => `
-              <rect x="184" y="${24 + i * 60}" width="146" height="50" rx="11" fill="currentColor" fill-opacity="0.08" stroke="var(--accent)"/>
-              <text x="257" y="${46 + i * 60}" text-anchor="middle" fill="currentColor" font-size="11.5" font-weight="800">${t}</text>
-              <text x="257" y="${63 + i * 60}" text-anchor="middle" fill="currentColor" opacity="0.72" font-size="9.5">${s}</text>
+              [20, 24, "pre-commit"],
+              [184, 24, "commit-msg"],
+              [20, 86, "pre-push"],
+              [184, 86, "post-commit"],
+              [20, 148, "post-merge"],
+              [184, 148, "post-checkout"]
+            ].map(([x, y, t]) => `
+              <rect x="${x}" y="${y}" width="146" height="46" rx="11" fill="var(--accent)" fill-opacity="0.16" stroke="var(--accent)" stroke-width="1.5"/>
+              <text x="${x + 73}" y="${y + 27}" text-anchor="middle" fill="currentColor" font-size="11.5" font-weight="800">${t}</text>
             `).join("")}
           </svg>
         `);
 
       case "arch-overview":
-      case "monorepo-map":
-        return wrap("MONOREPO WORKSPACE MAP", "NPM WORKSPACES", `
+        return wrap("QUALITYFLOW · VISUAL OVERVIEW", "5 COMPONENTS", `
           <svg class="vp-svg" viewBox="0 0 350 220" fill="none">
-            <rect x="90" y="14" width="170" height="40" rx="10" fill="var(--accent)" fill-opacity="0.22" stroke="var(--accent)" stroke-width="1.8"/>
-            <text x="175" y="38" text-anchor="middle" fill="currentColor" font-size="11.5" font-weight="800">root/package.json (apps/*)</text>
-            <path d="M175 54 V78 M62 78 H288 M62 78 V96 M175 78 V96 M288 78 V96" stroke="var(--accent)" stroke-width="1.6" class="anim-dash"/>
-            ${[
-              [14, "dashboard", "React + Vite"],
-              [127, "api", "Node + Express"],
-              [240, "demo-app", "Task Manager"]
-            ].map(([x, t, s]) => `
-              <rect x="${x}" y="96" width="96" height="54" rx="10" fill="currentColor" fill-opacity="0.08" stroke="var(--accent)"/>
-              <text x="${x + 48}" y="119" text-anchor="middle" fill="currentColor" font-size="11" font-weight="800">apps/${t}</text>
-              <text x="${x + 48}" y="136" text-anchor="middle" fill="currentColor" opacity="0.72" font-size="9.5">${s}</text>
-            `).join("")}
-            <rect x="28" y="168" width="294" height="36" rx="9" fill="var(--accent)" fill-opacity="0.12" stroke="var(--accent)" stroke-opacity="0.6"/>
-            <text x="175" y="190" text-anchor="middle" fill="currentColor" font-size="10.5" font-weight="700">.github/workflows · .github/actions · .husky · scripts/</text>
+            ${["Task Manager", "Dashboard", "API", "Husky", "GitHub Actions"].map((t, i) => {
+              const y = 16 + i * 38;
+              return `
+                <rect x="44" y="${y}" width="262" height="28" rx="8" fill="var(--accent)" fill-opacity="0.16" stroke="var(--accent)" stroke-width="1.5"/>
+                <text x="175" y="${y + 18}" text-anchor="middle" fill="currentColor" font-size="11.5" font-weight="800">${t}</text>
+              `;
+            }).join("")}
           </svg>
         `);
 
-      case "layered-arch":
-        return wrap("LAYERED REQUEST FLOW", "UI → REPOSITORY", `
+      case "testing-stack":
+        return wrap("QUALITYFLOW · VISUAL OVERVIEW", "5 LAYERS", `
           <svg class="vp-svg" viewBox="0 0 350 220" fill="none">
-            ${[
-              [18, "React UI", "Vite"], [98, "Routes", "Express"], [178, "Validate", "Rules"], [258, "Service", "Repo/GH"]
-            ].map(([x, t, s], i) => `
-              <rect x="${x}" y="72" width="72" height="62" rx="11" fill="var(--accent)" fill-opacity="${0.12 + i * 0.05}" stroke="var(--accent)"/>
-              <text x="${x + 36}" y="100" text-anchor="middle" fill="currentColor" font-size="11" font-weight="800">${t}</text>
-              <text x="${x + 36}" y="118" text-anchor="middle" fill="currentColor" opacity="0.72" font-size="9.5">${s}</text>
-            `).join("")}
-            <path d="M90 103 H98 M170 103 H178 M250 103 H258" stroke="var(--accent)" stroke-width="2"/>
-            <circle r="4.5" cy="158" fill="var(--accent)"><animate attributeName="cx" values="35;315;35" dur="3.8s" repeatCount="indefinite"/></circle>
-            <text x="175" y="182" text-anchor="middle" fill="currentColor" opacity="0.75" font-size="10">Clean separation keeps validators &amp; repos unit-testable</text>
+            ${["Vitest · Unit", "Supertest · API", "RTL · Components", "V8 · Coverage", "npm audit · Security"].map((t, i) => {
+              const y = 16 + i * 38;
+              return `
+                <rect x="44" y="${y}" width="262" height="28" rx="8" fill="var(--accent)" fill-opacity="0.16" stroke="var(--accent)" stroke-width="1.5"/>
+                <text x="175" y="${y + 18}" text-anchor="middle" fill="currentColor" font-size="11.5" font-weight="800">${t}</text>
+              `;
+            }).join("")}
           </svg>
         `);
 
-      case "trust-boundary":
-        return wrap("SECURITY BOUNDARIES", "ZERO BROWSER SECRETS", `
-          <svg class="vp-svg" viewBox="0 0 350 220" fill="none">
-            <rect x="16" y="40" width="114" height="140" rx="14" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.25"/>
-            <text x="73" y="68" text-anchor="middle" fill="currentColor" font-size="11.5" font-weight="800">Browser</text>
-            <text x="73" y="96" text-anchor="middle" fill="currentColor" opacity="0.75" font-size="10">Dashboard UI</text>
-            <text x="73" y="116" text-anchor="middle" fill="currentColor" opacity="0.75" font-size="10">Task Manager</text>
-            <text x="73" y="148" text-anchor="middle" fill="#f87171" font-size="9.5" font-weight="700">No GITHUB_TOKEN</text>
-
-            <line x1="152" y1="24" x2="152" y2="196" stroke="var(--accent)" stroke-width="2.5" stroke-dasharray="6 5"/>
-            <text x="152" y="16" text-anchor="middle" fill="var(--accent)" font-size="9" font-weight="800">TRUST WALL</text>
-
-            <rect x="174" y="28" width="160" height="72" rx="12" fill="var(--accent)" fill-opacity="0.18" stroke="var(--accent)"/>
-            <text x="254" y="54" text-anchor="middle" fill="currentColor" font-size="11.5" font-weight="800">API + .env (Server)</text>
-            <text x="254" y="74" text-anchor="middle" fill="currentColor" opacity="0.8" font-size="9.5">GITHUB_TOKEN · OIDC</text>
-
-            <rect x="174" y="116" width="160" height="72" rx="12" fill="currentColor" fill-opacity="0.08" stroke="var(--accent)"/>
-            <text x="254" y="144" text-anchor="middle" fill="currentColor" font-size="11.5" font-weight="800">Isolated Storage</text>
-            <text x="254" y="164" text-anchor="middle" fill="currentColor" opacity="0.8" font-size="9.5">JSON App · TEST_DATABASE_URL</text>
-          </svg>
-        `);
-
-      case "industry-grid":
-        return wrap("INDUSTRY RELEVANCE", "PRODUCTION PATTERNS", `
-          <svg class="vp-svg" viewBox="0 0 350 220" fill="none">
-            ${[
-              [20, "Internal Dev Portals", "Backstage-style unified quality telemetry"],
-              [82, "Regulated CI/CD Gates", "Fail-closed CVE & coverage policy enforcement"],
-              [144, "Shift-Left Velocity", "Pre-commit hooks + parallel CI feedback loops"]
-            ].map(([y, t, s]) => `
-              <rect x="18" y="${y}" width="314" height="50" rx="12" fill="var(--accent)" fill-opacity="0.14" stroke="var(--accent)" stroke-width="1.5"/>
-              <text x="36" y="${y + 22}" fill="currentColor" font-size="12" font-weight="800">${t}</text>
-              <text x="36" y="${y + 39}" fill="currentColor" opacity="0.78" font-size="10">${s}</text>
-            `).join("")}
-          </svg>
-        `);
+      case "quality-gate":
+        return verticalFlow("QUALITYFLOW · VISUAL OVERVIEW", "80% POLICY", [
+          "80% task-validator policy",
+          "Required checks",
+          "Dependent build"
+        ]);
 
       case "balance-scale":
-        return wrap("BALANCED ASSESSMENT", "VERIFIED VS LIMITS", `
+        return wrap("QUALITYFLOW · VISUAL OVERVIEW", "EVALUATION", `
           <svg class="vp-svg" viewBox="0 0 350 220" fill="none">
             <rect x="16" y="24" width="150" height="172" rx="14" fill="#10b981" fill-opacity="0.12" stroke="#34d399"/>
-            <text x="91" y="48" text-anchor="middle" fill="#34d399" font-size="11" font-weight="800">BENEFITS</text>
-            <text x="91" y="80" text-anchor="middle" fill="currentColor" font-size="10.5">✓ Early bug detection</text>
-            <text x="91" y="110" text-anchor="middle" fill="currentColor" font-size="10.5">✓ Repeatable CI runs</text>
-            <text x="91" y="140" text-anchor="middle" fill="currentColor" font-size="10.5">✓ Fail-closed gate</text>
-            <text x="91" y="170" text-anchor="middle" fill="currentColor" font-size="10.5">✓ Centralized logs</text>
+            <text x="91" y="52" text-anchor="middle" fill="#34d399" font-size="11.5" font-weight="800">Benefits</text>
+            <text x="91" y="92" text-anchor="middle" fill="currentColor" font-size="11">Early detection</text>
+            <text x="91" y="128" text-anchor="middle" fill="currentColor" font-size="11">Repeatability</text>
+            <text x="91" y="164" text-anchor="middle" fill="currentColor" font-size="11">Visibility</text>
 
             <rect x="184" y="24" width="150" height="172" rx="14" fill="#f59e0b" fill-opacity="0.12" stroke="#fbbf24"/>
-            <text x="259" y="48" text-anchor="middle" fill="#fbbf24" font-size="11" font-weight="800">LIMITATIONS</text>
-            <text x="259" y="80" text-anchor="middle" fill="currentColor" font-size="10.5">! Remote runs unverified</text>
-            <text x="259" y="110" text-anchor="middle" fill="currentColor" font-size="10.5">! Hooks can be bypassed</text>
-            <text x="259" y="140" text-anchor="middle" fill="currentColor" font-size="10.5">! Runner minute quotas</text>
-            <text x="259" y="170" text-anchor="middle" fill="currentColor" font-size="10.5">! Ongoing test upkeep</text>
+            <text x="259" y="52" text-anchor="middle" fill="#fbbf24" font-size="11.5" font-weight="800">Limitations</text>
+            <text x="259" y="92" text-anchor="middle" fill="currentColor" font-size="11">Usage costs</text>
+            <text x="259" y="128" text-anchor="middle" fill="currentColor" font-size="11">Maintenance</text>
+            <text x="259" y="164" text-anchor="middle" fill="currentColor" font-size="11">Hooks can be bypassed</text>
           </svg>
         `);
 
-      default: // roadmap
-        return wrap("FUTURE ROADMAP", "NEXT-GEN QUALITYFLOW", `
+      case "conclusion-flow":
+        return verticalFlow("QUALITYFLOW · VISUAL OVERVIEW", "SUMMARY", [
+          "Husky · Local checks",
+          "GitHub Actions · CI",
+          "Quality Gate",
+          "Reliable software"
+        ]);
+
+      default: // closing-card
+        return wrap("QUALITYFLOW · VISUAL OVERVIEW", "22 / 22", `
           <svg class="vp-svg" viewBox="0 0 350 220" fill="none">
-            <line x1="36" y1="54" x2="314" y2="54" stroke="var(--accent)" stroke-width="2.5" stroke-opacity="0.45"/>
-            ${[
-              [56, "NOW", "Local Verified"],
-              [175, "PHASE 2", "React Flow + GH"],
-              [294, "PHASE 3", "AI Triage + Trends"]
-            ].map(([x, t, s]) => `
-              <circle cx="${x}" cy="54" r="9" fill="var(--accent)"/>
-              <text x="${x}" y="32" text-anchor="middle" fill="var(--accent)" font-size="10.5" font-weight="800">${t}</text>
-              <text x="${x}" y="80" text-anchor="middle" fill="currentColor" font-size="10">${s}</text>
-            `).join("")}
-            <rect x="28" y="106" width="294" height="88" rx="14" fill="var(--accent)" fill-opacity="0.15" stroke="var(--accent)" stroke-width="1.6"/>
-            <text x="175" y="136" text-anchor="middle" fill="currentColor" font-size="14" font-weight="800">Thank You · Q&amp;A</text>
-            <text x="175" y="160" text-anchor="middle" fill="currentColor" opacity="0.82" font-size="10.5">SE-35 Usman · SE-37 Ubaidullah · SE-19 Iqra · SE-10 Fahad</text>
-            <text x="175" y="179" text-anchor="middle" fill="var(--accent)" font-size="9.5" font-weight="700">QUALITYFLOW · SOFTWARE QUALITY ENGINEERING</text>
+            <rect x="26" y="22" width="298" height="176" rx="18" fill="var(--accent)" fill-opacity="0.14" stroke="var(--accent)" stroke-width="1.8"/>
+            <text x="175" y="64" text-anchor="middle" fill="var(--accent)" font-size="22" font-weight="800">✦</text>
+            <text x="175" y="102" text-anchor="middle" fill="currentColor" font-size="16" font-weight="800">GitHub Actions + Husky</text>
+            <text x="175" y="128" text-anchor="middle" fill="currentColor" opacity="0.8" font-size="11.5">Automated quality workflow</text>
+            <rect x="65" y="148" width="220" height="30" rx="8" fill="var(--accent)" fill-opacity="0.2" stroke="var(--accent)"/>
+            <text x="175" y="167" text-anchor="middle" fill="currentColor" font-size="10.5" font-weight="800" letter-spacing="1.5">BUILD  ·  TEST  ·  VERIFY</text>
           </svg>
         `);
     }
@@ -2644,10 +2322,10 @@
   overlaySvg.append(previewPathEl, previewRectEl, glidePathEl, releasePulseEl, cometEl);
 
   const PRESENTER_PHOTOS = {
-    product: { src: "assets/team/usman-shahid.jpg", alt: "Usman Shahid (SE-35)", cutout: false },
-    actions: { src: "assets/team/ubaidullah-shahid.png", alt: "Ubaidullah Shahid (SE-37)", cutout: true },
-    husky: { src: "assets/team/iqra-ashraf.jpg", alt: "Iqra Ashraf (SE-19)", cutout: false },
-    arch: { src: "assets/team/muhammad-fahad.jpg", alt: "Muhammad Fahad (SE-10)", cutout: false }
+    product: { src: "assets/team/usman-shahid.jpg", alt: "Usman Shahid (2024-SE-35)", cutout: false },
+    actions: { src: "assets/team/ubaidullah-shahid.png", alt: "Ubaidullah Shahid (2024-SE-37)", cutout: true },
+    husky: { src: "assets/team/iqra-ashraf.jpg", alt: "Iqra Ashraf (2024-SE-19)", cutout: false },
+    arch: { src: "assets/team/muhammad-fahad.jpg", alt: "Muhammad Fahad (2024-SE-10)", cutout: false }
   };
 
   function renderDiscMedia(node, allowPhoto) {
@@ -2674,9 +2352,9 @@
     btn.innerHTML = `
       <span class="cell-disc${disc.hasPhoto ? " has-photo" : ""}">${disc.html}</span>
       <span class="cell-title">
-        <span class="cell-pre">${node.rank === 1 ? "MAIN PRODUCT" : node.rank === 2 ? node.subCell : node.tier.split(" · ")[1]}</span>
+        <span class="cell-pre">${node.rank === 1 ? "OPENING" : node.rank === 2 ? node.subCell : node.tier.split(" · ")[1]}</span>
         <span class="cell-main">${node.shortTitle}</span>
-        ${node.rank === 1 ? `<span class="cell-sub" style="font-size:13px;opacity:.82;">Software Quality Engineering · DFS Tree</span>` : ""}
+        ${node.rank === 1 ? `<span class="cell-sub" style="font-size:13px;opacity:.82;">Automated Testing, Git Hooks &amp; CI/CD</span>` : ""}
       </span>
     `;
     btn.addEventListener("click", () => {
@@ -2772,7 +2450,7 @@
 
     const childChips = node.children.length ? `
       <div class="rel">
-        <span class="rel-label">${id === ROOT_ID ? "4 Branches (DFS Order)" : "Branch Slides"}</span>
+        <span class="rel-label">${id === ROOT_ID ? `${node.children.length} Branches (DFS Order)` : "Branch Slides"}</span>
         ${node.children.map(cid => `
           <button type="button" class="chip" data-jump-id="${cid}">
             <i class="dot w-${NODES[cid].wing}"></i>${NODES[cid].shortTitle}
@@ -2791,7 +2469,7 @@
       </header>
       <div class="card-hero">
         <div class="card-main-col">
-          <div class="card-prefix" data-reveal>${node.wing === "root" ? "SOFTWARE QUALITY ENGINEERING" : `${node.presenter.name} · ${node.presenter.roll}`}</div>
+          <div class="card-prefix" data-reveal>${node.wing === "root" ? "QUALITYFLOW · SOFTWARE QUALITY ENGINEERING" : `${node.presenter.name} · ${node.presenter.roll}`}</div>
           <h2 class="card-title" data-reveal>${node.title}</h2>
           <div class="card-bar" data-reveal></div>
           <div data-reveal>
@@ -2808,7 +2486,7 @@
             </ul>
           </section>
           <div class="card-takeaway" data-reveal>
-            <small>KEY TAKEAWAY</small>
+            <small>${node.takeawayLabel || "KEY TAKEAWAY"}</small>
             ${node.takeaway}
           </div>
         </div>
